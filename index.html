@@ -121,6 +121,10 @@ button.lnk{font:inherit;font-size:14px;background:none;border:none;color:var(--s
 .flow .subs{margin:6px 0 0;padding:0;list-style:none;font-size:14px}
 .flow .subs li{padding-left:1.1em;text-indent:-1.1em}
 .flow .gap{text-align:center;color:var(--sub);margin:2px 0;font-size:13px}
+.flow .use{display:inline-block;margin-top:5px;font-size:12px;font-weight:bold;border-radius:10px;padding:1px 9px}
+.flow .use.now{background:#16365c;color:#fff}
+.flow .use.later{background:#eef2f6;color:#3d4b5c;border:1px solid #c3ccd7}
+.uselead{margin:4px 0 10px;padding:7px 10px;border-left:4px solid #9bb9de;background:#f5f9fe;font-weight:bold;color:#16365c}
 .terms{border:1px solid #9bb9de;border-radius:8px;background:#f5f9fe;padding:10px;margin:8px 0}
 .terms .th{font-weight:bold;color:#16365c;margin-bottom:4px}
 .terms dl{margin:0}
@@ -310,16 +314,16 @@ function vDiagram(){
   const pIn=doms.reduce((x,g)=>x+g.items.length*(g.items.length-1)/2,0);
   const g6=D.ahp.find(g=>g.kind==='분야'), p6=g6.items.length*(g6.items.length-1)/2;
   return `<div class="flow" role="img" aria-label="설문 구조 도표">
-<div class="part p1"><div class="ph"><span>1부. 지표·분야 가중치</span><small>6개 화면(1-1~1-6)에서 총 ${pIn+p6}쌍 비교</small></div>
+<div class="part p1"><div class="ph"><span>1부. 지표·분야 가중치</span><small>6개 화면(1-1~1-6)에서 총 ${pIn+p6}쌍 비교</small></div><div class="use now">올해 보고서에 활용</div>
 <div class="doms">${doms.map(g=>`<div class="dom"><b>${esc(g.title)}</b><span>필수지표 ${g.items.length}개</span></div>`).join('')}</div>
 <div class="arr">↓ 같은 분야의 필수지표를 비교하여 지표별 가중치 산출(1-1~1-5, ${pIn}쌍)</div>
 <div class="arr">↓ ${doms.length}개 필수 분야를 서로 비교하여 분야별 가중치 산출(1-6, ${p6}쌍)</div>
 <div class="goal">필수지표 ${nInd}개로 전국 지자체 순위(스마트도시 인덱스) 산출</div></div>
 <div class="gap">↓</div>
-<div class="part"><div class="ph"><span>2부. 선택지표 검토</span><small>2개 화면 · ${D.s21.length+D.s22.length}개 지표</small></div>
+<div class="part"><div class="ph"><span>2부. 선택지표 검토</span><small>2개 화면 · ${D.s21.length+D.s22.length}개 지표</small></div><div class="use later">향후 지표 체계 개선에 활용</div>
 <ul class="subs"><li>- 2-1 필수 분야의 선택지표 ${D.s21.length}개</li><li>- 2-2 선택 분야 지표 ${D.s22.length}개</li></ul></div>
 <div class="gap">↓</div>
-<div class="part"><div class="ph"><span>3부. 향후 지표·분야 개선 의견</span><small>3개 화면</small></div>
+<div class="part"><div class="ph"><span>3부. 향후 지표·분야 개선 의견</span><small>3개 화면</small></div><div class="use later">향후 지표 체계 개선에 활용</div>
 <ul class="subs"><li>- 3-1 도입을 검토 중인 지표 ${D.s31.length}개의 필요성</li><li>- 3-2 필수 분야 5개·선택 분야 3개의 구성에 관한 의견</li><li>- 3-3 새 지표 제안, 3-4 종합 의견(두 문항 모두 선택 사항)</li></ul></div>
 <div class="gap">↓</div>
 <div class="goal">응답 내용 확인 후 ${ACT_BTN==='온라인 제출'?'온라인 제출':'응답 파일 저장·회신'}(안내 화면 포함 총 ${STEPS.length}개 화면)</div>
@@ -333,7 +337,7 @@ function vIntro(){
 <div class="card">
 <p class="l1">□ 조사 목적</p>
 <p class="l2">ㅇ 전국 지자체(시군구 229곳과 광역시)의 스마트도시 수준을 평가하기 위해 각 지표와 분야의 상대적 중요성에 관한 의견을 부탁드립니다. 순위 산출에는 필수 분야의 필수지표만 반영하며, 선택지표는 제외합니다.</p>
-<p class="l2">ㅇ 이번 가중치 산정에서 제외한 지표의 향후 활용 방안과 지표 체계 개선에 관한 의견도 부탁드립니다.</p>
+<p class="l2" id="usePurpose">ㅇ 1부에서 조사하는 가중치는 올해(2026년) 수준평가 보고서에서 전국 지자체 순위를 산출하는 데 활용합니다. 2부와 3부는 향후 수준평가 지표 체계를 개선하기 위한 장기 과제로서 의견을 여쭙는 것이며, 올해 순위 산출에는 반영하지 않습니다.</p>
 <p class="l1">□ 구성과 소요 시간</p>
 ${vDiagram()}
 ${vTerms()}
@@ -428,7 +432,7 @@ function domOptions(sel, blank){
   return (blank?`<option value=""${sel?'':' selected'}>(선택하지 않음)</option>`:'')+D.doms8.map(d=>`<option value="${esc(d)}"${d===sel?' selected':''}>${esc(d)}</option>`).join('');
 }
 function vS31(){
-  return `<h2>3부. 향후 지표 체계 개선</h2>`+vChoice('s31', D.s31, D.s31_opts, '3-1. 도입 검토 지표의 필요성', D.guide31);
+  return `<h2>3부. 향후 지표 체계 개선</h2><p class="uselead" id="use3">3부의 응답은 올해 순위 산출에는 반영하지 않으며, 향후 지표 체계 개선에 활용합니다.</p>`+vChoice('s31', D.s31, D.s31_opts, '3-1. 도입 검토 지표의 필요성', D.guide31);
 }
 function vS32(){
   const o=S.s32, mo=D.s32.merge_opt;
@@ -568,7 +572,7 @@ function render(){
   let h='';
   if(s.id==='intro') h=vIntro();
   else if(g) h=(g.key==='g1'?`<h2>1부. 지표와 분야의 가중치 산정(계층분석법, AHP)</h2>`:'')+vAhp(g);
-  else if(s.id==='s21') h=`<h2>2부. 선택지표 검토</h2>`+vChoice('s21', D.s21, D.s21_opts, '2-1. 필수 분야의 선택지표', D.guide2);
+  else if(s.id==='s21') h=`<h2>2부. 선택지표 검토</h2><p class="uselead" id="use2">2부의 응답은 올해 순위 산출에는 반영하지 않으며, 향후 지표 체계 개선에 활용합니다.</p>`+vChoice('s21', D.s21, D.s21_opts, '2-1. 필수 분야의 선택지표', D.guide2);
   else if(s.id==='s22') h=vChoice('s22', D.s22, D.s22_opts, '2-2. 선택 분야 지표', D.guide22);
   else if(s.id==='s31') h=vS31();
   else if(s.id==='s32') h=vS32();
