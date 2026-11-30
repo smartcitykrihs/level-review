@@ -141,7 +141,7 @@ button.lnk{font:inherit;font-size:14px;background:none;border:none;color:var(--s
 </head>
 <body>
 <header class="top"><h1>스마트도시 수준평가 지표 전문가 서면자문</h1></header>
-<div id="modelBanner">설문 문항 정보를 확인할 수 없어 제출하거나 응답 파일을 저장할 수 없습니다. 연구진에게 문의해 주십시오.</div>
+<div id="modelBanner">설문 문항 정보를 확인할 수 없어 제출할 수 없습니다. 연구진에게 문의해 주십시오.</div>
 <div id="prog"><div class="in"><div class="parts" aria-label="현재 위치"></div><div class="bar"><i></i></div><div class="chips"></div><div class="legend" aria-label="단계 표시 범례"><b class="ok">✓ 완료</b> · <b class="inc">! 미완료</b> · 표시 없음: 아직 열지 않은 화면</div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="wrap">
@@ -152,12 +152,18 @@ button.lnk{font:inherit;font-size:14px;background:none;border:none;color:var(--s
 </div>
 <script>
 'use strict';
-const D = {"form_id": "smartcity-level-ahp-2026-12", "schema": 2, "guide1": "각 문항에서 두 필수지표를 비교해 주십시오. 이 분야의 점수를 산출할 때 더 중요하다고 판단하시는 지표 쪽에서 중요도 차이에 해당하는 숫자를 선택해 주십시오. 두 지표의 중요도가 같으면 가운데 숫자 1을 선택해 주십시오.", "guide2": "선택지표는 필수 분야 안에서 해당 사업을 하거나 자료를 제출한 지자체에만 적용할 수 있는 지표이며, 선택 분야 지표는 일자리·경제·산업, 교육·복지, 문화·관광 분야의 지표입니다. 이번 전국 지자체 순위는 필수 분야의 필수지표만으로 산출합니다. 이번 가중치 산정에서 제외한 지표를 향후 어떻게 활용할지 의견을 부탁드립니다. 각 지표에 대해 「선택지표로 유지」, 「필수지표로 상향」, 「다른 분야로 이동」, 「제외」 중 하나를 선택해 주십시오. 「다른 분야로 이동」을 선택하시면 이동할 분야를 함께 선택해 주십시오. 선택지표의 경우, 해당 자료를 제출하거나 관련 사업을 시행하는 지자체의 표창 등에 활용하는 방안을 검토하고 있습니다.", "guide22": "다음은 선택 분야에 속하는 지표입니다. 각 지표에 대해 「선택 분야 지표로 유지」, 「다른 분야로 이동」, 「제외」 중 하나를 선택해 주십시오. 「다른 분야로 이동」을 선택하시면 이동할 분야를 함께 선택해 주십시오.", "guide31": "다음은 이번 평가에서 자료를 확보하지 못해 향후 도입을 검토 중인 지표입니다. 각 지표에 대해 「필요(제시 분야)」, 「필요(다른 분야로 이동)」, 「불필요」 중 하나를 선택해 주십시오. 제시 분야보다 다른 분야가 더 적합하다고 판단하시면 「필요(다른 분야로 이동)」을 선택하고 이동할 분야를 함께 선택해 주십시오.", "doms8": ["스마트시티 역량", "데이터·플랫폼", "교통", "안전(방범·방재)", "환경·에너지", "일자리·경제·산업", "교육·복지", "문화·관광"], "move_opts": ["다른 분야로 이동", "필요(다른 분야로 이동)"], "terms": [["필수 분야", "모든 지자체를 공통으로 평가하는 분야입니다. 스마트시티 역량, 데이터·플랫폼, 교통, 안전(방범·방재), 환경·에너지의 5개 분야입니다."], ["선택 분야", "지자체마다 관련 사업 여부가 달라 이번 순위 산출에 포함하지 않는 분야입니다. 일자리·경제·산업, 교육·복지, 문화·관광의 3개 분야입니다."], ["필수지표", "필수 분야의 지표 가운데 전국 지자체의 자료를 공통으로 확보할 수 있는 지표입니다. 이번 전국 순위는 필수지표로만 산출합니다."], ["선택지표", "해당 사업을 하거나 자료를 제출한 지자체에만 적용할 수 있는 지표입니다. 순위 산출에는 반영하지 않으며, 향후 표창 등에 활용하는 방안을 검토합니다."]], "ahp": [{"key": "g1", "step": "1-1", "title": "스마트시티 역량", "kind": "지표", "items": [{"name": "5년 이내 중장기 스마트도시계획 수립 여부(자치구 해당 없음)", "note": "", "src": "kbu01", "desc": "스마트도시 정책 추진의 근거가 되는 법정 계획의 수립 여부"}, {"name": "스마트도시 조례 수립 여부", "note": "", "src": "kbu02", "desc": "스마트도시 사업·서비스 추진의 제도적 근거인 자치법규 마련 여부"}, {"name": "스마트도시 전담부서", "note": "", "src": "assoc01", "desc": "스마트도시 업무를 전담하는 조직(국·과·팀)의 설치와 인력 규모"}, {"name": "스마트도시 협의체 운영", "note": "", "src": "assoc02", "desc": "관계 부서·기관이 참여하는 스마트도시 협의체의 회의 개최 실적"}, {"name": "도시통합운영센터 구성원", "note": "", "src": "assoc10", "desc": "도시통합운영센터의 운영 인력 규모와 24시간 관제 체계"}]}, {"key": "g2", "step": "1-2", "title": "데이터·플랫폼", "kind": "지표", "items": [{"name": "공공데이터 개방 건수", "note": "", "src": "kbu03", "desc": "지자체가 공공데이터 포털 등에 개방한 데이터의 규모"}, {"name": "와이파이 보급 밀도", "note": "", "src": "kbu28", "desc": "도시 지역 면적 대비 공공 와이파이 설치 밀도"}, {"name": "유선전용통신망", "note": "", "src": "assoc08", "desc": "지자체가 구축하거나 임차한 유선 전용 통신망의 규모"}]}, {"key": "g3", "step": "1-3", "title": "교통", "kind": "지표", "items": [{"name": "도로길이당 교통 CCTV 수", "note": "", "src": "kbu07", "desc": "도로 길이 대비 교통 CCTV 설치 밀도"}, {"name": "버스정보시스템(BIS) 비율(자치구 해당 없음)", "note": "", "src": "kbu14", "desc": "버스정류장 가운데 버스 도착 정보 안내 단말을 설치한 정류장의 비중"}, {"name": "인구당 K패스 가입자 비율(자치구 해당 없음)", "note": "", "src": "kbu10", "desc": "주민 가운데 대중교통 요금 환급 카드(K패스)를 이용하는 사람의 비중"}, {"name": "대중교통정보 API", "note": "", "src": "assoc13", "desc": "대중교통 정보를 개방형 API로 제공해 서비스에 활용하는 정도"}]}, {"key": "g4", "step": "1-4", "title": "안전(방범·방재)", "kind": "지표", "items": [{"name": "1천명당 방범 CCTV 수", "note": "", "src": "kbu15", "desc": "인구 대비 방범용 CCTV 설치 규모"}, {"name": "통합운영센터 제공 서비스(방범·방재 관제 서비스)", "note": "", "src": "assoc12", "desc": "통합운영센터에서 제공하는 방범·방재 관제 서비스의 수"}, {"name": "스마트도시안전망(5대 연계서비스) 연계", "note": "", "src": "cand01", "desc": "112·119·재난·사회적 약자 지원 등 5대 안전 서비스를 통합플랫폼으로 연계했는지 여부"}]}, {"key": "g5", "step": "1-5", "title": "환경·에너지", "kind": "지표", "items": [{"name": "전년도 대비 온실가스 배출량 감소비율", "note": "", "src": "kbu17", "desc": "전년도와 비교한 지역 온실가스 배출량의 감소 정도"}, {"name": "전기차 수 대비 충전소 비율", "note": "", "src": "kbu18", "desc": "등록 전기차 대비 충전시설의 확보 수준"}, {"name": "총전력사용 대비 재생에너지 발전 비율", "note": "", "src": "kbu19", "desc": "지역 전력 사용량 가운데 재생에너지로 생산한 전력의 비중"}, {"name": "제로에너지 건축물 비율", "note": "", "src": "kbu21", "desc": "전체 건축물 가운데 제로에너지 건축물 인증을 받은 건축물의 비중(연면적 기준)"}, {"name": "친환경 건축물 인증 비율", "note": "", "src": "kbu22", "desc": "전체 건축물 가운데 녹색건축 인증을 받은 건축물의 비중(연면적 기준)"}]}, {"key": "g6", "step": "1-6", "title": "분야 간 비교", "kind": "분야", "purpose": "스마트도시 인덱스(전국 순위)를 산출할 때 분야별 비중", "items": [{"name": "스마트시티 역량", "note": "", "src": "dom1", "desc": "스마트도시 추진 조직·계획·제도와 통합운영센터 인력"}, {"name": "데이터·플랫폼", "note": "", "src": "dom2", "desc": "공공데이터 개방과 공공 와이파이·유선 통신망 등 정보통신 기반"}, {"name": "교통", "note": "", "src": "dom3", "desc": "교통 CCTV·버스 정보·대중교통 정보 등 교통 서비스"}, {"name": "안전(방범·방재)", "note": "", "src": "dom4", "desc": "방범 CCTV와 통합운영센터의 방범·방재 서비스, 안전 서비스 연계"}, {"name": "환경·에너지", "note": "", "src": "dom5", "desc": "온실가스 감축, 전기차 충전, 재생에너지, 친환경 건축물"}]}], "s21": [{"dom": "스마트시티 역량", "name": "스마트도시 예산", "src": "assoc06", "id": "a01", "desc": "지자체 예산 가운데 스마트도시 관련 사업에 편성한 예산 규모"}, {"dom": "스마트시티 역량", "name": "민간 투자유치", "src": "assoc07", "id": "a02", "desc": "스마트도시 사업에 유치한 민간 투자의 규모"}, {"dom": "스마트시티 역량", "name": "행사 개최·참여", "src": "assoc05", "id": "a03", "desc": "스마트도시 관련 국내외 행사의 개최·참여 실적"}, {"dom": "데이터·플랫폼", "name": "공공데이터 활용 기업체 비율", "src": "kbu04", "id": "a04", "desc": "지역 기업체 가운데 공공데이터를 활용하는 기업의 비중"}, {"dom": "데이터·플랫폼", "name": "센터 내·외부 협업사업", "src": "assoc11", "id": "a05", "desc": "통합운영센터가 다른 부서·외부 기관과 함께 추진한 협업 사업 실적"}, {"dom": "교통", "name": "1만명당 공유자전거 대수", "src": "kbu09", "id": "a06", "desc": "인구 대비 공공 공유자전거의 보급 규모"}, {"dom": "교통", "name": "수요응답형 교통(DRT) 운영 여부", "src": "kbu12", "id": "a07", "desc": "이용자 호출에 따라 노선·시간을 정해 운행하는 수요응답형 교통의 운영 여부"}, {"dom": "교통", "name": "자율주행 시범운영 노선 수", "src": "kbu13", "id": "a08", "desc": "자율주행 차량을 시범 운행하는 노선의 수"}, {"dom": "교통", "name": "교통약자 이동수단 확보율", "src": "kbu11", "id": "a09", "desc": "법정 기준 대비 저상버스·특별교통수단 등 교통약자 이동수단의 확보 수준"}, {"dom": "교통", "name": "교통사고 감축목표 달성도", "src": "kbu08", "id": "a10", "desc": "지역 교통사고 감축 목표 대비 실제 감축 성과"}, {"dom": "환경·에너지", "name": "RFID 음식물 종량제 적용 가구 비율", "src": "kbu20", "id": "a11", "desc": "전체 가구 가운데 무선인식(RFID) 음식물쓰레기 종량제를 적용한 가구의 비중"}, {"dom": "환경·에너지", "name": "스마트 빌딩 인증 건물 비율", "src": "kbu29", "id": "a12", "desc": "전체 건축물 가운데 지능형건축물(스마트빌딩) 인증을 받은 건축물의 비중"}], "s21_opts": ["선택지표로 유지", "필수지표로 상향", "다른 분야로 이동", "제외"], "s22": [{"dom": "일자리·경제·산업", "name": "1만명당 혁신기업체 수", "src": "kbu05", "id": "b01", "desc": "인구 대비 기술·경영 혁신형 인증 기업의 수"}, {"dom": "일자리·경제·산업", "name": "1만명당 연구개발업 종사자 수", "src": "kbu06", "id": "b02", "desc": "인구 대비 연구개발업 종사자의 규모"}, {"dom": "일자리·경제·산업", "name": "상권분석 시스템 수준", "src": "kbu26", "id": "b03", "desc": "지역 상권 정보를 분석해 제공하는 시스템의 구축·운영 수준"}, {"dom": "일자리·경제·산업", "name": "스마트공장 보급율", "src": "kbu27", "id": "b04", "desc": "지역 공장 가운데 스마트공장을 도입한 공장의 비중"}, {"dom": "일자리·경제·산업", "name": "인구 1만명당 공유오피스 수", "src": "kbu32", "id": "b05", "desc": "인구 대비 공유오피스의 보급 규모"}, {"dom": "교육·복지", "name": "학생 수 대비 스마트교구 비율", "src": "kbu23", "id": "b06", "desc": "학생 수 대비 디지털 기기 등 스마트교구의 보급 수준"}, {"dom": "교육·복지", "name": "인구 1천명당 온라인 교육 참여 수", "src": "kbu24", "id": "b07", "desc": "인구 대비 지자체 온라인 교육 프로그램의 참여 실적"}, {"dom": "교육·복지", "name": "디지털 직무교육·평생학습 플랫폼 수준", "src": "kbu25", "id": "b08", "desc": "주민 대상 디지털 직무교육·평생학습 온라인 플랫폼의 운영 수준"}, {"dom": "교육·복지", "name": "인구 1만명당 AED 수", "src": "kbu30", "id": "b09", "desc": "인구 대비 자동심장충격기(AED)의 설치 규모"}, {"dom": "문화·관광", "name": "최신 기술 문화 관광 서비스 건수", "src": "kbu31", "id": "b10", "desc": "최신 정보통신기술을 적용한 문화·관광 서비스 실적"}], "s22_opts": ["선택 분야 지표로 유지", "다른 분야로 이동", "제외"], "s31": [{"dom": "스마트시티 역량", "name": "시민 의견 정책 반영 건수·반영률", "src": "cand02", "id": "c01", "desc": "시민 의견을 스마트도시 정책·서비스에 반영한 실적"}, {"dom": "데이터·플랫폼", "name": "디지털트윈 도시 운영", "src": "cand03", "id": "c02", "desc": "도시 시설·공간을 3차원 가상모형으로 구축해 행정에 활용하는지 여부"}, {"dom": "데이터·플랫폼", "name": "공공데이터 API 제공 건수", "src": "cand04", "id": "c03", "desc": "지자체가 오픈 API 형식으로 제공하는 데이터의 수"}, {"dom": "데이터·플랫폼", "name": "IoT 시설물 안전관리 시스템 도입 비율", "src": "cand05", "id": "c04", "desc": "시설물에 IoT 센서 기반 안전관리 시스템을 도입한 정도"}, {"dom": "데이터·플랫폼", "name": "노후 건축물 디지털 진단 시스템", "src": "cand06", "id": "c05", "desc": "노후 건축물의 안전 상태를 디지털 기술로 진단하는 시스템의 운영 여부"}, {"dom": "데이터·플랫폼", "name": "5G·광대역 통신망 커버리지", "src": "cand07", "id": "c06", "desc": "5G 등 고속 통신망이 지역을 포괄하는 정도"}, {"dom": "데이터·플랫폼", "name": "AI 행정 챗봇·민원 자동응대 시스템", "src": "cand08", "id": "c07", "desc": "인공지능 챗봇 등으로 민원을 자동 응대하는 시스템의 운영 여부"}, {"dom": "데이터·플랫폼", "name": "모바일 신분증·비대면 행정 서비스", "src": "cand09", "id": "c08", "desc": "모바일 신분증 등 비대면으로 이용하는 행정 서비스의 제공 현황"}, {"dom": "데이터·플랫폼", "name": "행정 처리 비대면화율", "src": "cand10", "id": "c09", "desc": "행정 업무·민원 처리 가운데 비대면으로 처리하는 비중"}, {"dom": "교통", "name": "스마트 공공주차장 비율", "src": "cand11", "id": "c10", "desc": "공공주차장 가운데 주차 정보 안내 등 첨단 관리 기능을 갖춘 주차장의 비중"}, {"dom": "교통", "name": "ITS 도입 노선·교차로 수", "src": "cand12", "id": "c11", "desc": "지능형교통체계(ITS)를 도입한 도로 노선과 교차로의 수"}, {"dom": "교통", "name": "스마트 도로(자율주행 인프라·도로 IoT)", "src": "cand13", "id": "c12", "desc": "자율주행 지원 인프라와 도로 IoT 센서를 갖춘 스마트 도로의 구축 현황"}, {"dom": "교통", "name": "전체 교통사고 건수 대비 센터 대응 및 처리 건수 비율", "src": "extra01", "id": "c13", "desc": "교통사고 가운데 통합운영센터가 감지·대응·처리한 사고의 비중"}, {"dom": "안전(방범·방재)", "name": "지능형 CCTV 보급 비율", "src": "cand14", "id": "c14", "desc": "방범 CCTV 가운데 객체·이상음원 인식 등 지능형 CCTV의 비중"}, {"dom": "안전(방범·방재)", "name": "어린이보호구역 스마트 안전 시스템", "src": "cand15", "id": "c15", "desc": "어린이보호구역에 설치한 스마트 안전 시스템의 운영 현황"}, {"dom": "안전(방범·방재)", "name": "범죄·재난 데이터 공공 개방", "src": "cand16", "id": "c16", "desc": "범죄·재난 관련 데이터를 공공데이터로 개방하는 현황"}, {"dom": "안전(방범·방재)", "name": "통합운영센터를 활용한 범죄 관제 실적", "src": "extra02", "id": "c17", "desc": "통합운영센터 관제를 통해 범죄를 탐지·대응한 실적"}, {"dom": "안전(방범·방재)", "name": "통합운영센터 재난관리서비스 운영 건수", "src": "extra03", "id": "c18", "desc": "통합운영센터에서 운영하는 화재·호우 등 재난관리 서비스의 수"}, {"dom": "환경·에너지", "name": "스마트 미터(원격검침) 보급률", "src": "cand17", "id": "c19", "desc": "전체 가구 가운데 원격검침 계량기를 설치한 가구의 비중"}, {"dom": "환경·에너지", "name": "스마트 상하수도 관망 도입 비율", "src": "cand18", "id": "c20", "desc": "상하수도 관망에 원격 감시·관리 시스템을 도입한 정도"}, {"dom": "환경·에너지", "name": "스마트 에너지 측정·관리 건물(BEMS) 보급", "src": "cand19", "id": "c21", "desc": "건물에너지관리시스템(BEMS)으로 에너지를 측정·관리하는 건물의 보급 현황"}, {"dom": "일자리·경제·산업", "name": "기업혁신·창업 인증·지원 사업 수", "src": "cand20", "id": "c22", "desc": "기업 혁신·창업과 관련한 인증·지원 사업의 수"}, {"dom": "교육·복지", "name": "디지털 헬스케어 앱·서비스 운영 수", "src": "cand21", "id": "c23", "desc": "지자체·보건소가 운영하는 디지털 헬스케어 앱·서비스의 수"}, {"dom": "교육·복지", "name": "스마트 돌봄 서비스 가입자 비율", "src": "cand22", "id": "c24", "desc": "독거노인 등 돌봄 대상 가운데 스마트 돌봄 서비스를 이용하는 사람의 비중"}, {"dom": "문화·관광", "name": "스마트 관광 앱·플랫폼 운영", "src": "cand23", "id": "c25", "desc": "관광 정보를 제공하는 스마트 관광 앱·플랫폼의 운영 현황"}], "s31_opts": ["필요(제시 분야)", "필요(다른 분야로 이동)", "불필요"], "s32": {"q": "수준평가에서 교육·복지 분야와 문화·관광 분야를 어떻게 구성하는 것이 적절하다고 보십니까?", "opts": ["선택 분야로 유지", "하나의 분야(예: 생활·문화)로 통합", "수준평가에서 제외", "기타(직접 입력)"], "hint": "다른 부처 사업 자료(예: 문화체육관광부 스마트관광 사업) 활용 등"}, "s33_rows": 5};
-const MODEL_HASH = '154e80c69f63b8cd110bb5f54c56fceaca33cae357697bd807d5a11c51c1abf1';
+const D = {"form_id": "smartcity-level-ahp-2026-12", "schema": 3, "guide1": "각 문항에서 두 필수지표를 비교해 주십시오. 이 분야의 점수를 산출할 때 더 중요하다고 판단하시는 지표 쪽에서 중요도 차이에 해당하는 숫자를 선택해 주십시오. 두 지표의 중요도가 같으면 가운데 숫자 1을 선택해 주십시오.", "guide2": "선택지표는 필수 분야 안에서 해당 사업을 하거나 자료를 제출한 지자체에만 적용할 수 있는 지표이며, 선택 분야 지표는 일자리·경제·산업, 교육·복지, 문화·관광 분야의 지표입니다. 이번 전국 지자체 순위는 필수 분야의 필수지표만으로 산출합니다. 이번 가중치 산정에서 제외한 지표를 향후 어떻게 활용할지 의견을 부탁드립니다. 각 지표에 대해 「선택지표로 유지」, 「필수지표로 상향」, 「다른 분야로 이동」, 「제외」 중 하나를 선택해 주십시오. 「다른 분야로 이동」을 선택하시면 이동할 분야를 함께 선택해 주십시오. 선택지표의 경우, 해당 자료를 제출하거나 관련 사업을 시행하는 지자체의 표창 등에 활용하는 방안을 검토하고 있습니다.", "guide22": "다음은 선택 분야에 속하는 지표입니다. 각 지표에 대해 「선택 분야 지표로 유지」, 「다른 분야로 이동」, 「제외」 중 하나를 선택해 주십시오. 「다른 분야로 이동」을 선택하시면 이동할 분야를 함께 선택해 주십시오.", "guide31": "다음은 이번 평가에서 자료를 확보하지 못해 향후 도입을 검토 중인 지표입니다. 각 지표에 대해 「필요(제시 분야)」, 「필요(다른 분야로 이동)」, 「불필요」 중 하나를 선택해 주십시오. 제시 분야보다 다른 분야가 더 적합하다고 판단하시면 「필요(다른 분야로 이동)」을 선택하고 이동할 분야를 함께 선택해 주십시오.", "doms8": ["스마트시티 역량", "데이터·플랫폼", "교통", "안전(방범·방재)", "환경·에너지", "일자리·경제·산업", "교육·복지", "문화·관광"], "move_opts": ["다른 분야로 이동", "필요(다른 분야로 이동)"], "terms": [["필수 분야", "모든 지자체를 공통으로 평가하는 분야입니다. 스마트시티 역량, 데이터·플랫폼, 교통, 안전(방범·방재), 환경·에너지의 5개 분야입니다."], ["선택 분야", "지자체마다 관련 사업 여부가 달라 이번 순위 산출에 포함하지 않는 분야입니다. 일자리·경제·산업, 교육·복지, 문화·관광의 3개 분야입니다."], ["필수지표", "필수 분야의 지표 가운데 전국 지자체의 자료를 공통으로 확보할 수 있는 지표입니다. 이번 전국 순위는 필수지표로만 산출합니다."], ["선택지표", "해당 사업을 하거나 자료를 제출한 지자체에만 적용할 수 있는 지표입니다. 순위 산출에는 반영하지 않으며, 향후 표창 등에 활용하는 방안을 검토합니다."]], "ahp": [{"key": "g1", "step": "1-1", "title": "스마트시티 역량", "kind": "지표", "items": [{"name": "5년 이내 중장기 스마트도시계획 수립 여부(자치구 해당 없음)", "note": "", "src": "kbu01", "desc": "스마트도시 정책 추진의 근거가 되는 법정 계획의 수립 여부"}, {"name": "스마트도시 조례 수립 여부", "note": "", "src": "kbu02", "desc": "스마트도시 사업·서비스 추진의 제도적 근거인 자치법규 마련 여부"}, {"name": "스마트도시 전담부서", "note": "", "src": "assoc01", "desc": "스마트도시 업무를 전담하는 조직(국·과·팀)의 설치와 인력 규모"}, {"name": "스마트도시 협의체 운영", "note": "", "src": "assoc02", "desc": "관계 부서·기관이 참여하는 스마트도시 협의체의 회의 개최 실적"}, {"name": "도시통합운영센터 구성원", "note": "", "src": "assoc10", "desc": "도시통합운영센터의 운영 인력 규모와 24시간 관제 체계"}]}, {"key": "g2", "step": "1-2", "title": "데이터·플랫폼", "kind": "지표", "items": [{"name": "공공데이터 개방 건수", "note": "", "src": "kbu03", "desc": "지자체가 공공데이터 포털 등에 개방한 데이터의 규모"}, {"name": "와이파이 보급 밀도", "note": "", "src": "kbu28", "desc": "도시 지역 면적 대비 공공 와이파이 설치 밀도"}, {"name": "유선전용통신망", "note": "", "src": "assoc08", "desc": "지자체가 구축하거나 임차한 유선 전용 통신망의 규모"}]}, {"key": "g3", "step": "1-3", "title": "교통", "kind": "지표", "items": [{"name": "도로길이당 교통 CCTV 수", "note": "", "src": "kbu07", "desc": "도로 길이 대비 교통 CCTV 설치 밀도"}, {"name": "버스정보시스템(BIS) 비율(자치구 해당 없음)", "note": "", "src": "kbu14", "desc": "버스정류장 가운데 버스 도착 정보 안내 단말을 설치한 정류장의 비중"}, {"name": "인구당 K패스 가입자 비율(자치구 해당 없음)", "note": "", "src": "kbu10", "desc": "주민 가운데 대중교통 요금 환급 카드(K패스)를 이용하는 사람의 비중"}, {"name": "대중교통정보 API", "note": "", "src": "assoc13", "desc": "대중교통 정보를 개방형 API로 제공해 서비스에 활용하는 정도"}]}, {"key": "g4", "step": "1-4", "title": "안전(방범·방재)", "kind": "지표", "items": [{"name": "1천명당 방범 CCTV 수", "note": "", "src": "kbu15", "desc": "인구 대비 방범용 CCTV 설치 규모"}, {"name": "통합운영센터 제공 서비스(방범·방재 관제 서비스)", "note": "", "src": "assoc12", "desc": "통합운영센터에서 제공하는 방범·방재 관제 서비스의 수"}, {"name": "스마트도시안전망(5대 연계서비스) 연계", "note": "", "src": "cand01", "desc": "112·119·재난·사회적 약자 지원 등 5대 안전 서비스를 통합플랫폼으로 연계했는지 여부"}]}, {"key": "g5", "step": "1-5", "title": "환경·에너지", "kind": "지표", "items": [{"name": "전년도 대비 온실가스 배출량 감소비율", "note": "", "src": "kbu17", "desc": "전년도와 비교한 지역 온실가스 배출량의 감소 정도"}, {"name": "전기차 수 대비 충전소 비율", "note": "", "src": "kbu18", "desc": "등록 전기차 대비 충전시설의 확보 수준"}, {"name": "총전력사용 대비 재생에너지 발전 비율", "note": "", "src": "kbu19", "desc": "지역 전력 사용량 가운데 재생에너지로 생산한 전력의 비중"}, {"name": "제로에너지 건축물 비율", "note": "", "src": "kbu21", "desc": "전체 건축물 가운데 제로에너지 건축물 인증을 받은 건축물의 비중(연면적 기준)"}, {"name": "친환경 건축물 인증 비율", "note": "", "src": "kbu22", "desc": "전체 건축물 가운데 녹색건축 인증을 받은 건축물의 비중(연면적 기준)"}]}, {"key": "g6", "step": "1-6", "title": "분야 간 비교", "kind": "분야", "purpose": "스마트도시 인덱스(전국 순위)를 산출할 때 분야별 비중", "items": [{"name": "스마트시티 역량", "note": "", "src": "dom1", "desc": "스마트도시 추진 조직·계획·제도와 통합운영센터 인력"}, {"name": "데이터·플랫폼", "note": "", "src": "dom2", "desc": "공공데이터 개방과 공공 와이파이·유선 통신망 등 정보통신 기반"}, {"name": "교통", "note": "", "src": "dom3", "desc": "교통 CCTV·버스 정보·대중교통 정보 등 교통 서비스"}, {"name": "안전(방범·방재)", "note": "", "src": "dom4", "desc": "방범 CCTV와 통합운영센터의 방범·방재 서비스, 안전 서비스 연계"}, {"name": "환경·에너지", "note": "", "src": "dom5", "desc": "온실가스 감축, 전기차 충전, 재생에너지, 친환경 건축물"}]}], "s21": [{"dom": "스마트시티 역량", "name": "스마트도시 예산", "src": "assoc06", "id": "a01", "desc": "지자체 예산 가운데 스마트도시 관련 사업에 편성한 예산 규모"}, {"dom": "스마트시티 역량", "name": "민간 투자유치", "src": "assoc07", "id": "a02", "desc": "스마트도시 사업에 유치한 민간 투자의 규모"}, {"dom": "스마트시티 역량", "name": "행사 개최·참여", "src": "assoc05", "id": "a03", "desc": "스마트도시 관련 국내외 행사의 개최·참여 실적"}, {"dom": "데이터·플랫폼", "name": "공공데이터 활용 기업체 비율", "src": "kbu04", "id": "a04", "desc": "지역 기업체 가운데 공공데이터를 활용하는 기업의 비중"}, {"dom": "데이터·플랫폼", "name": "센터 내·외부 협업사업", "src": "assoc11", "id": "a05", "desc": "통합운영센터가 다른 부서·외부 기관과 함께 추진한 협업 사업 실적"}, {"dom": "교통", "name": "1만명당 공유자전거 대수", "src": "kbu09", "id": "a06", "desc": "인구 대비 공공 공유자전거의 보급 규모"}, {"dom": "교통", "name": "수요응답형 교통(DRT) 운영 여부", "src": "kbu12", "id": "a07", "desc": "이용자 호출에 따라 노선·시간을 정해 운행하는 수요응답형 교통의 운영 여부"}, {"dom": "교통", "name": "자율주행 시범운영 노선 수", "src": "kbu13", "id": "a08", "desc": "자율주행 차량을 시범 운행하는 노선의 수"}, {"dom": "교통", "name": "교통약자 이동수단 확보율", "src": "kbu11", "id": "a09", "desc": "법정 기준 대비 저상버스·특별교통수단 등 교통약자 이동수단의 확보 수준"}, {"dom": "교통", "name": "교통사고 감축목표 달성도", "src": "kbu08", "id": "a10", "desc": "지역 교통사고 감축 목표 대비 실제 감축 성과"}, {"dom": "환경·에너지", "name": "RFID 음식물 종량제 적용 가구 비율", "src": "kbu20", "id": "a11", "desc": "전체 가구 가운데 무선인식(RFID) 음식물쓰레기 종량제를 적용한 가구의 비중"}, {"dom": "환경·에너지", "name": "스마트 빌딩 인증 건물 비율", "src": "kbu29", "id": "a12", "desc": "전체 건축물 가운데 지능형건축물(스마트빌딩) 인증을 받은 건축물의 비중"}], "s21_opts": ["선택지표로 유지", "필수지표로 상향", "다른 분야로 이동", "제외"], "s22": [{"dom": "일자리·경제·산업", "name": "1만명당 혁신기업체 수", "src": "kbu05", "id": "b01", "desc": "인구 대비 기술·경영 혁신형 인증 기업의 수"}, {"dom": "일자리·경제·산업", "name": "1만명당 연구개발업 종사자 수", "src": "kbu06", "id": "b02", "desc": "인구 대비 연구개발업 종사자의 규모"}, {"dom": "일자리·경제·산업", "name": "상권분석 시스템 수준", "src": "kbu26", "id": "b03", "desc": "지역 상권 정보를 분석해 제공하는 시스템의 구축·운영 수준"}, {"dom": "일자리·경제·산업", "name": "스마트공장 보급율", "src": "kbu27", "id": "b04", "desc": "지역 공장 가운데 스마트공장을 도입한 공장의 비중"}, {"dom": "일자리·경제·산업", "name": "인구 1만명당 공유오피스 수", "src": "kbu32", "id": "b05", "desc": "인구 대비 공유오피스의 보급 규모"}, {"dom": "교육·복지", "name": "학생 수 대비 스마트교구 비율", "src": "kbu23", "id": "b06", "desc": "학생 수 대비 디지털 기기 등 스마트교구의 보급 수준"}, {"dom": "교육·복지", "name": "인구 1천명당 온라인 교육 참여 수", "src": "kbu24", "id": "b07", "desc": "인구 대비 지자체 온라인 교육 프로그램의 참여 실적"}, {"dom": "교육·복지", "name": "디지털 직무교육·평생학습 플랫폼 수준", "src": "kbu25", "id": "b08", "desc": "주민 대상 디지털 직무교육·평생학습 온라인 플랫폼의 운영 수준"}, {"dom": "교육·복지", "name": "인구 1만명당 AED 수", "src": "kbu30", "id": "b09", "desc": "인구 대비 자동심장충격기(AED)의 설치 규모"}, {"dom": "문화·관광", "name": "최신 기술 문화 관광 서비스 건수", "src": "kbu31", "id": "b10", "desc": "최신 정보통신기술을 적용한 문화·관광 서비스 실적"}], "s22_opts": ["선택 분야 지표로 유지", "다른 분야로 이동", "제외"], "s31": [{"dom": "스마트시티 역량", "name": "시민 의견 정책 반영 건수·반영률", "src": "cand02", "id": "c01", "desc": "시민 의견을 스마트도시 정책·서비스에 반영한 실적"}, {"dom": "데이터·플랫폼", "name": "디지털트윈 도시 운영", "src": "cand03", "id": "c02", "desc": "도시 시설·공간을 3차원 가상모형으로 구축해 행정에 활용하는지 여부"}, {"dom": "데이터·플랫폼", "name": "공공데이터 API 제공 건수", "src": "cand04", "id": "c03", "desc": "지자체가 오픈 API 형식으로 제공하는 데이터의 수"}, {"dom": "데이터·플랫폼", "name": "IoT 시설물 안전관리 시스템 도입 비율", "src": "cand05", "id": "c04", "desc": "시설물에 IoT 센서 기반 안전관리 시스템을 도입한 정도"}, {"dom": "데이터·플랫폼", "name": "노후 건축물 디지털 진단 시스템", "src": "cand06", "id": "c05", "desc": "노후 건축물의 안전 상태를 디지털 기술로 진단하는 시스템의 운영 여부"}, {"dom": "데이터·플랫폼", "name": "5G·광대역 통신망 커버리지", "src": "cand07", "id": "c06", "desc": "5G 등 고속 통신망이 지역을 포괄하는 정도"}, {"dom": "데이터·플랫폼", "name": "AI 행정 챗봇·민원 자동응대 시스템", "src": "cand08", "id": "c07", "desc": "인공지능 챗봇 등으로 민원을 자동 응대하는 시스템의 운영 여부"}, {"dom": "데이터·플랫폼", "name": "모바일 신분증·비대면 행정 서비스", "src": "cand09", "id": "c08", "desc": "모바일 신분증 등 비대면으로 이용하는 행정 서비스의 제공 현황"}, {"dom": "데이터·플랫폼", "name": "행정 처리 비대면화율", "src": "cand10", "id": "c09", "desc": "행정 업무·민원 처리 가운데 비대면으로 처리하는 비중"}, {"dom": "교통", "name": "스마트 공공주차장 비율", "src": "cand11", "id": "c10", "desc": "공공주차장 가운데 주차 정보 안내 등 첨단 관리 기능을 갖춘 주차장의 비중"}, {"dom": "교통", "name": "ITS 도입 노선·교차로 수", "src": "cand12", "id": "c11", "desc": "지능형교통체계(ITS)를 도입한 도로 노선과 교차로의 수"}, {"dom": "교통", "name": "스마트 도로(자율주행 인프라·도로 IoT)", "src": "cand13", "id": "c12", "desc": "자율주행 지원 인프라와 도로 IoT 센서를 갖춘 스마트 도로의 구축 현황"}, {"dom": "교통", "name": "전체 교통사고 건수 대비 센터 대응 및 처리 건수 비율", "src": "extra01", "id": "c13", "desc": "교통사고 가운데 통합운영센터가 감지·대응·처리한 사고의 비중"}, {"dom": "안전(방범·방재)", "name": "지능형 CCTV 보급 비율", "src": "cand14", "id": "c14", "desc": "방범 CCTV 가운데 객체·이상음원 인식 등 지능형 CCTV의 비중"}, {"dom": "안전(방범·방재)", "name": "어린이보호구역 스마트 안전 시스템", "src": "cand15", "id": "c15", "desc": "어린이보호구역에 설치한 스마트 안전 시스템의 운영 현황"}, {"dom": "안전(방범·방재)", "name": "범죄·재난 데이터 공공 개방", "src": "cand16", "id": "c16", "desc": "범죄·재난 관련 데이터를 공공데이터로 개방하는 현황"}, {"dom": "안전(방범·방재)", "name": "통합운영센터를 활용한 범죄 관제 실적", "src": "extra02", "id": "c17", "desc": "통합운영센터 관제를 통해 범죄를 탐지·대응한 실적"}, {"dom": "안전(방범·방재)", "name": "통합운영센터 재난관리서비스 운영 건수", "src": "extra03", "id": "c18", "desc": "통합운영센터에서 운영하는 화재·호우 등 재난관리 서비스의 수"}, {"dom": "환경·에너지", "name": "스마트 미터(원격검침) 보급률", "src": "cand17", "id": "c19", "desc": "전체 가구 가운데 원격검침 계량기를 설치한 가구의 비중"}, {"dom": "환경·에너지", "name": "스마트 상하수도 관망 도입 비율", "src": "cand18", "id": "c20", "desc": "상하수도 관망에 원격 감시·관리 시스템을 도입한 정도"}, {"dom": "환경·에너지", "name": "스마트 에너지 측정·관리 건물(BEMS) 보급", "src": "cand19", "id": "c21", "desc": "건물에너지관리시스템(BEMS)으로 에너지를 측정·관리하는 건물의 보급 현황"}, {"dom": "일자리·경제·산업", "name": "기업혁신·창업 인증·지원 사업 수", "src": "cand20", "id": "c22", "desc": "기업 혁신·창업과 관련한 인증·지원 사업의 수"}, {"dom": "교육·복지", "name": "디지털 헬스케어 앱·서비스 운영 수", "src": "cand21", "id": "c23", "desc": "지자체·보건소가 운영하는 디지털 헬스케어 앱·서비스의 수"}, {"dom": "교육·복지", "name": "스마트 돌봄 서비스 가입자 비율", "src": "cand22", "id": "c24", "desc": "독거노인 등 돌봄 대상 가운데 스마트 돌봄 서비스를 이용하는 사람의 비중"}, {"dom": "문화·관광", "name": "스마트 관광 앱·플랫폼 운영", "src": "cand23", "id": "c25", "desc": "관광 정보를 제공하는 스마트 관광 앱·플랫폼의 운영 현황"}], "s31_opts": ["필요(제시 분야)", "필요(다른 분야로 이동)", "불필요"], "s32": {"guide": "현재 수준평가는 필수 분야 5개(스마트시티 역량, 데이터·플랫폼, 교통, 안전(방범·방재), 환경·에너지)와 선택 분야 3개(일자리·경제·산업, 교육·복지, 문화·관광)로 구성되어 있습니다. 분야마다 「현행 유지」, 「필수·선택 구분 변경」, 「다른 분야와 통합」, 「제외」 중 하나를 선택해 주십시오. 「다른 분야와 통합」을 선택하시면 통합할 분야를 함께 선택해 주십시오.", "opts": ["현행 유지", "필수·선택 구분 변경", "다른 분야와 통합", "제외"], "merge_opt": "다른 분야와 통합", "doms": [{"dom": "스마트시티 역량", "cur": "필수"}, {"dom": "데이터·플랫폼", "cur": "필수"}, {"dom": "교통", "cur": "필수"}, {"dom": "안전(방범·방재)", "cur": "필수"}, {"dom": "환경·에너지", "cur": "필수"}, {"dom": "일자리·경제·산업", "cur": "선택"}, {"dom": "교육·복지", "cur": "선택"}, {"dom": "문화·관광", "cur": "선택"}], "hint": "다른 부처의 사업 자료를 활용하는 방안 등에 관해 의견이 있으시면 적어 주십시오. 예를 들어 문화체육관광부 스마트관광 사업 자료에 관한 의견을 주실 수 있습니다."}, "s33_rows": 5};
+const MODEL_HASH = '4f4c6a6aed07ebce3ab8badb68292fe4f67e1a556de68cf8534fc976e3365340';
 const ONLINE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbztA2auQD40t706qgItdqB0xQdKAowdP299_Dcoj6uxLDfOGs2P3eXavzDm8pdQ_nH3iw/exec';
 const REPLY_EMAIL = '';
-const FALLBACK_GUIDE = "온라인 제출이 되지 않으면 '응답 파일 저장'을 눌러 저장한 파일을 이메일로 회신해 주십시오(회신 주소: "+(REPLY_EMAIL||"(회신 주소)")+").";
-const FAIL_GUIDE = "온라인 제출이 완료되지 않았습니다. '응답 파일 저장'을 눌러 파일을 저장한 뒤 이메일로 회신해 주십시오(회신 주소: "+(REPLY_EMAIL||"(회신 주소)")+").";
+const MODE = 'online';   // online: 게시판(온라인 제출) / offline: 이메일 첨부판(응답 파일 저장)
+const ONLINE_URL = 'https://smartcitykrihs.github.io/level-review/';
+const RADDR = REPLY_EMAIL||"(회신 주소)";
+const FALLBACK_GUIDE = "온라인 제출이 되지 않으면 이메일에 첨부해 드린 설문 파일(HTML)로 작성하신 후 회신해 주십시오(회신 주소: "+RADDR+").";
+const FAIL_GUIDE = "온라인 제출이 완료되지 않았습니다. 이메일에 첨부해 드린 설문 파일(HTML)로 작성하신 후 회신해 주십시오(회신 주소: "+RADDR+").";
+const ACT_BTN = MODE==='online' ? '온라인 제출' : '응답 파일 저장';
+const ACT_CAN = MODE==='online' ? '제출하실 수 있습니다' : '응답 파일을 저장하실 수 있습니다';
+const ACT_CANNOT = MODE==='online' ? '제출할 수 없습니다' : '응답 파일을 저장할 수 없습니다';
 const KEY = 'smartcity-level-ahp-draft';
 const RI = {3:0.58, 4:0.90, 5:1.12};
 const CR_LIMIT = 0.1;
@@ -236,11 +242,12 @@ function r4(x){ const y=Number(x.toFixed(4)); return y===0?0:y; }
 
 // ---------- 상태 ----------
 function blankState(){
-  const s={name:'', org:'', ahp:{}, s21:{}, s22:{}, s31:{}, s32:{c:'', etc:'', op:''}, s33:[], s34:'', seen:{}};
+  const s={name:'', org:'', ahp:{}, s21:{}, s22:{}, s31:{}, s32:{rows:{}, new_dom:'', op:''}, s33:[], s34:'', seen:{}};
   for(const g of D.ahp) s.ahp[g.key]={};
   for(const r of D.s21) s.s21[r.id]={c:'', move_to:'', op:''};
   for(const r of D.s22) s.s22[r.id]={c:'', move_to:'', op:''};
   for(const r of D.s31) s.s31[r.id]={c:'', move_to:''};
+  D.s32.doms.forEach((d,i)=>{ s.s32.rows['d'+i]={c:'', merge_to:''}; });
   for(let i=0;i<D.s33_rows;i++) s.s33.push({name:'', desc:'', dom:''});
   return s;
 }
@@ -257,7 +264,9 @@ function mergeState(src){
     if(opts.includes(o.c)) b[sk][r.id].c=o.c;
     if(isMove(b[sk][r.id].c) && moveDoms(r).includes(o.move_to)) b[sk][r.id].move_to=o.move_to;
     if(sk!=='s31' && typeof o.op==='string') b[sk][r.id].op=o.op; }
-  const o32=src.s32||{}; if(D.s32.opts.includes(o32.c)) b.s32.c=o32.c; if(typeof o32.etc==='string') b.s32.etc=o32.etc; if(typeof o32.op==='string') b.s32.op=o32.op;
+  const o32=src.s32||{}, r32=o32.rows||{};
+  D.s32.doms.forEach((d,i)=>{ const o=r32['d'+i]||{}; if(D.s32.opts.includes(o.c)) b.s32.rows['d'+i].c=o.c; if(o.c===D.s32.merge_opt && mergeDoms(d.dom).includes(o.merge_to)) b.s32.rows['d'+i].merge_to=o.merge_to; });
+  if(typeof o32.new_dom==='string') b.s32.new_dom=o32.new_dom; if(typeof o32.op==='string') b.s32.op=o32.op;
   (Array.isArray(src.s33)?src.s33:[]).slice(0,D.s33_rows).forEach((r,i)=>{ for(const k of ['name','desc']) if(r && typeof r[k]==='string') b.s33[i][k]=r[k]; if(r && D.doms8.includes(r.dom)) b.s33[i].dom=r.dom; });
   if(typeof src.s34==='string') b.s34=src.s34;
   if(src.seen && typeof src.seen==='object') for(const st of STEPS) if(src.seen[st.id]===true) b.seen[st.id]=true;
@@ -265,6 +274,7 @@ function mergeState(src){
 }
 function isMove(c){ return D.move_opts.includes(c); }
 function moveDoms(r){ return D.doms8.filter(d=>d!==r.dom); }
+function mergeDoms(dom){ return D.doms8.filter(d=>d!==dom); }
 function loadDraft(){
   try{
     const j=JSON.parse(localStorage.getItem(KEY)||'null');
@@ -310,9 +320,9 @@ function vDiagram(){
 <ul class="subs"><li>- 2-1 필수 분야의 선택지표 ${D.s21.length}개</li><li>- 2-2 선택 분야 지표 ${D.s22.length}개</li></ul></div>
 <div class="gap">↓</div>
 <div class="part"><div class="ph"><span>3부. 향후 지표·분야 개선 의견</span><small>3개 화면</small></div>
-<ul class="subs"><li>- 3-1 도입을 검토 중인 지표 ${D.s31.length}개의 필요성</li><li>- 3-2 교육·복지와 문화·관광 분야의 구성에 관한 의견</li><li>- 3-3 새 지표 제안, 3-4 종합 의견(두 문항 모두 선택 사항)</li></ul></div>
+<ul class="subs"><li>- 3-1 도입을 검토 중인 지표 ${D.s31.length}개의 필요성</li><li>- 3-2 필수 분야 5개·선택 분야 3개의 구성에 관한 의견</li><li>- 3-3 새 지표 제안, 3-4 종합 의견(두 문항 모두 선택 사항)</li></ul></div>
 <div class="gap">↓</div>
-<div class="goal">응답 내용 확인 후 온라인 제출(안내 화면 포함 총 ${STEPS.length}개 화면)</div>
+<div class="goal">응답 내용 확인 후 ${ACT_BTN==='온라인 제출'?'온라인 제출':'응답 파일 저장·회신'}(안내 화면 포함 총 ${STEPS.length}개 화면)</div>
 </div>`;
 }
 function vTerms(){
@@ -330,15 +340,18 @@ ${vTerms()}
 <p class="l2">ㅇ 1부에서는 지표와 분야의 중요도를 비교합니다(${D.ahp.reduce((s,g)=>s+g.items.length*(g.items.length-1)/2,0)}쌍). 2부에서는 선택지표 ${D.s21.length+D.s22.length}개의 향후 활용 방안을 검토합니다. 3부에서는 도입을 검토 중인 지표 ${D.s31.length}개의 필요성과 지표 체계 개선에 관한 의견을 여쭙습니다.</p>
 <p class="l2">ㅇ 응답에는 약 30분이 소요됩니다.</p>
 <p class="l1">□ 응답 방법</p>
-<p class="l2">ㅇ 선택형 문항에는 모두 응답해 주십시오. 의견 작성과 새 지표 제안은 선택 사항입니다. 다만, 3-2에서 「④ 기타」를 선택하시면 내용을 입력해 주십시오.</p>
+<p class="l2">ㅇ 선택형 문항에는 모두 응답해 주십시오. 의견 작성과 새 지표·분야 제안은 선택 사항입니다. 다만, 「다른 분야로 이동」이나 「다른 분야와 통합」을 선택하시면 해당 분야를 함께 선택해 주십시오.</p>
 <p class="l2">ㅇ 앞서 작성한 응답을 수정하시려면 화면 상단에서 해당 단계를 선택하거나 「이전」을 눌러 주십시오.</p>
 <p class="l2">ㅇ 응답하지 않은 문항이 있어도 「다음」이나 화면 상단의 단계를 눌러 다른 화면으로 이동하실 수 있습니다. 단계 표시의 ✓는 완료한 화면, !는 완료하지 않은 화면입니다. 모든 화면을 완료해야 제출하실 수 있으며, 마지막 화면에서 완료하지 않은 화면을 차례로 확인하실 수 있습니다.</p>
-<p class="l2">ㅇ 작성 중인 응답은 현재 브라우저에 자동으로 임시 저장됩니다. 같은 브라우저에서 설문을 다시 열면 이어서 작성하실 수 있습니다.</p>
-<p class="l2">ㅇ 작성을 마치신 후 마지막 화면에서 「온라인 제출」을 눌러 주십시오. 파일을 따로 저장하지 않으셔도 바로 제출됩니다. 온라인 제출이 되지 않으면 「응답 파일 저장」을 눌러 저장한 파일을 이메일로 회신해 주십시오.</p>
+${MODE==='online' ? `<p class="l2">ㅇ 작성 중인 응답은 현재 브라우저에 자동으로 임시 저장됩니다. 같은 브라우저에서 설문을 다시 열면 이어서 작성하실 수 있습니다.</p>
+<p class="l2">ㅇ 작성을 마치신 후 마지막 화면에서 「온라인 제출」을 눌러 주십시오. 온라인 제출이 되지 않으면 이메일에 첨부해 드린 설문 파일(HTML)로 작성하신 후 회신해 주십시오.</p>`
+ : `<p class="l2">ㅇ 이 파일은 인터넷 연결 없이 작성하실 수 있는 설문입니다. 인터넷 연결이 되면 온라인 설문(${esc(ONLINE_URL)})에서 응답하실 수 있습니다.</p>
+<p class="l2">ㅇ 작성 중인 응답은 현재 브라우저에 자동으로 임시 저장됩니다. 같은 컴퓨터의 같은 브라우저에서 이 파일을 다시 열면 이어서 작성하실 수 있습니다.</p>
+<p class="l2">ㅇ 작성을 마치신 후 마지막 화면에서 「응답 파일 저장」을 누르고, 저장한 파일을 이메일에 첨부해 회신해 주십시오(회신 주소: ${esc(RADDR)}).</p>`}
 <p class="l1">□ 두 항목의 중요도를 비교하는 방법(1부)</p>
 <table class="scale"><tr><th>1</th><th>3</th><th>5</th><th>7</th><th>9</th></tr><tr><td>같음</td><td>약간 중요</td><td>중요</td><td>매우 중요</td><td>극히 중요</td></tr></table>
 <p class="l3">- 2·4·6·8은 인접한 두 값의 중간입니다.</p>
-<p class="l2">ㅇ 지표나 분야를 3개 이상 비교하면 응답 간 일관성을 나타내는 일관성 비율(CR)이 표시됩니다. 이 값이 0.1을 초과하면 제출하거나 응답 파일을 저장할 수 없습니다. 이때 화면에서 다시 검토할 문항과 응답 변경 예시를 확인하실 수 있습니다.</p>
+<p class="l2">ㅇ 지표나 분야를 3개 이상 비교하면 응답 간 일관성을 나타내는 일관성 비율(CR)이 표시됩니다. 이 값이 0.1을 초과하면 ${ACT_CANNOT}. 이때 화면에서 다시 검토할 문항과 응답 변경 예시를 확인하실 수 있습니다.</p>
 </div>
 <div class="card">
 <h3>응답자 정보</h3>
@@ -418,11 +431,17 @@ function vS31(){
   return `<h2>3부. 향후 지표 체계 개선</h2>`+vChoice('s31', D.s31, D.s31_opts, '3-1. 도입 검토 지표의 필요성', D.guide31);
 }
 function vS32(){
-  const o=S.s32;
-  return `<h2>3-2. 분야 구성 의견</h2><div class="card fldbox" id="f_s32"><p><b>${esc(D.s32.q)}</b> <span class="req">(필수)</span></p>
-<div class="opts" role="radiogroup" style="flex-direction:column;align-items:flex-start">${D.s32.opts.map((op,i)=>`<label><input type="radio" name="c_s32" value="${esc(op)}"${o.c===op?' checked':''}>${'①②③④'[i]} ${esc(op)}</label>`).join('')}</div>
-<div class="fldbox" id="f_s32etc"><label class="fld" for="i_s32etc">기타 의견 <span class="req">(④ 선택 시 필수)</span></label><input type="text" id="i_s32etc" value="${esc(o.etc)}"${o.c===D.s32.opts[3]?'':' disabled'}></div>
-<label class="fld" for="i_s32op">의견 <span class="opt">선택 입력</span></label><p class="muted">다른 부처의 사업 자료를 활용하는 방안 등에 관해 의견이 있으시면 적어 주십시오. 예를 들어 문화체육관광부 스마트관광 사업 자료에 관한 의견을 주실 수 있습니다.</p><textarea id="i_s32op">${esc(o.op)}</textarea></div>`;
+  const o=S.s32, mo=D.s32.merge_opt;
+  let h=`<h2>3-2. 분야 구성 의견</h2><div class="card"><p>${esc(D.s32.guide)}</p><p class="muted">모든 분야에 대해 보기 중 하나를 선택해 주십시오. 「${esc(mo)}」을 선택하신 분야는 통합할 분야를 반드시 선택해 주십시오.</p></div>`;
+  D.s32.doms.forEach((d,i)=>{
+    const r=o.rows['d'+i], mg=r.c===mo;
+    h+=`<div class="item" id="it32_${i}"><div class="t">${esc(d.dom)}</div><span class="cd">현재 구분: ${esc(d.cur)} 분야</span>
+<div class="opts" role="radiogroup">${D.s32.opts.map(op=>`<label><input type="radio" name="c32_${i}" value="${esc(op)}" data-i32="${i}"${r.c===op?' checked':''}>${esc(op)}</label>`).join('')}</div>
+<div class="mv" id="mg32_${i}"${mg?'':' hidden'}><label for="g32_${i}">통합할 분야 <span class="req">(필수)</span></label><select id="g32_${i}" data-g32="${i}"${mg?'':' disabled'}><option value=""${r.merge_to?'':' selected'}>(분야를 선택해 주십시오)</option>${mergeDoms(d.dom).map(x=>`<option value="${esc(x)}"${x===r.merge_to?' selected':''}>${esc(x)}</option>`).join('')}</select></div></div>`;
+  });
+  h+=`<div class="card"><label class="fld" for="i_s32new">신설 분야 제안 <span class="opt">선택 입력</span></label><input type="text" id="i_s32new" maxlength="200" value="${esc(o.new_dom)}">
+<label class="fld" for="i_s32op">분야 구성에 대한 의견 <span class="opt">선택 입력</span></label><p class="muted">${esc(D.s32.hint)}</p><textarea id="i_s32op">${esc(o.op)}</textarea></div>`;
+  return h;
 }
 function vS33(){
   let h=`<h2>3-3. 새 지표 제안</h2><div class="card"><p>새 지표는 최대 5개까지 제안하실 수 있습니다. 제안하실 때는 지표명을 입력해 주십시오. 설명을 덧붙이거나 적합한 분야를 선택하실 수 있습니다.</p></div><div class="optbox" id="opt33">제안할 지표가 없으시면 입력하지 않으셔도 됩니다.</div>`;
@@ -437,14 +456,14 @@ function vS33(){
 }
 function countBy(sk, rows, opts){ const c={}; opts.forEach(o=>c[o]=0); rows.forEach(r=>{ const v=S[sk][r.id].c; if(v in c) c[v]++; }); return opts.map(o=>esc(o)+' '+c[o]+'개').join(' / '); }
 function vEnd(){
-  let h=`<h2>확인·제출</h2><div class="card"><p>응답 내용을 확인하신 후 아래의 「온라인 제출」을 눌러 주십시오. 파일을 따로 저장하지 않으셔도 바로 제출됩니다.</p>
+  let h=`<h2>확인·제출</h2><div class="card"><p>${MODE==='online' ? '응답 내용을 확인하신 후 아래의 「온라인 제출」을 눌러 주십시오.' : '응답 내용을 확인하신 후 아래의 「응답 파일 저장」을 누르고, 저장한 파일을 이메일에 첨부해 회신해 주십시오(회신 주소: '+esc(RADDR)+').'}</p>
 <table class="sumt"><tr><th>성명</th><td>${esc(S.name)}</td></tr><tr><th>소속</th><td>${esc(S.org)}</td></tr></table></div>`;
   const inc=incompleteSteps();
   h+= inc.length
-    ? `<div class="card incbox" id="incbox"><p><b>완료하지 않은 화면이 ${inc.length}개 있습니다.</b> 모든 화면을 완료해야 제출하거나 응답 파일을 저장할 수 있습니다.</p>
+    ? `<div class="card incbox" id="incbox"><p><b>완료하지 않은 화면이 ${inc.length}개 있습니다.</b> 모든 화면을 완료해야 ${ACT_CAN}.</p>
 <ul class="inclist">${inc.map(x=>`<li data-k="${x.k}"><b>${esc(stepName(x.id))}</b> — ${esc(reasonParts(x.id,x.p).join(', '))}</li>`).join('')}</ul>
 <div style="text-align:center"><button type="button" class="btn pri" id="review">미완료 항목 차례로 보기</button></div></div>`
-    : `<div class="card okbox" id="incbox">모든 화면의 응답을 완료했습니다. 아래의 「온라인 제출」을 눌러 주십시오.</div>`;
+    : `<div class="card okbox" id="incbox">모든 화면의 응답을 완료했습니다. 아래의 「${ACT_BTN}」을 눌러 주십시오.</div>`;
   h+=`<h3>1부. 지표·분야 가중치</h3>`;
   for(const g of D.ahp){
     const st=ahpStatus(g);
@@ -458,13 +477,15 @@ function vEnd(){
 <tr><th>2-1</th><td>${countBy('s21',D.s21,D.s21_opts)}</td></tr>
 <tr><th>2-2</th><td>${countBy('s22',D.s22,D.s22_opts)}</td></tr>
 <tr><th>3-1</th><td>${countBy('s31',D.s31,D.s31_opts)}</td></tr>
-<tr><th>3-2</th><td>${esc(S.s32.c)}${S.s32.c===D.s32.opts[3]?' ('+esc(S.s32.etc)+')':''}</td></tr>
+<tr><th>3-2</th><td>${(()=>{ const c={}; D.s32.opts.forEach(o=>c[o]=0); D.s32.doms.forEach((d,i)=>{ const v=S.s32.rows['d'+i].c; if(v in c) c[v]++; }); return D.s32.opts.map(o=>esc(o)+' '+c[o]+'개').join(' / '); })()}</td></tr>
 <tr><th>3-3</th><td>제안 ${n33}개</td></tr>
 <tr><th>3-4</th><td>${S.s34.trim()?'의견 있음':'의견 없음'}</td></tr></table></div>
-<div class="submitbox"><button type="button" class="btn online big" id="online"${inc.length?' disabled':''}>온라인 제출</button></div>
-${inc.length?`<p class="ng" id="blockReason">완료하지 않은 화면이 있어 제출하거나 응답 파일을 저장할 수 없습니다. 위의 「미완료 항목 차례로 보기」를 눌러 남은 화면을 완료해 주십시오.</p>`:''}
+<div class="submitbox">${MODE==='online'
+  ? `<button type="button" class="btn online big" id="online"${inc.length?' disabled':''}>온라인 제출</button>`
+  : `<button type="button" class="btn online big" id="save"${inc.length?' disabled':''}>응답 파일 저장</button>`}</div>
+${inc.length?`<p class="ng" id="blockReason">완료하지 않은 화면이 있어 ${ACT_CANNOT}. 위의 「미완료 항목 차례로 보기」를 눌러 남은 화면을 완료해 주십시오.</p>`:''}
 <p class="muted" id="lastSaved" style="text-align:center"></p>
-<div class="subsave" id="subsave"><p id="fallbackGuide">${esc(FALLBACK_GUIDE)}</p><button type="button" class="btn sub" id="save"${inc.length?' disabled':''}>응답 파일 저장</button></div>`;
+${MODE==='online' ? `<div class="subsave" id="subsave"><p id="fallbackGuide">${esc(FALLBACK_GUIDE)}</p></div>` : ''}`;
   return h;
 }
 
@@ -479,14 +500,14 @@ function problems(id){
     else if(st.bad) p.push({el:'p_'+g.key+'_'+st.wp.key, t:'CR', cr:st.r.cr});
   }
   if(id==='s21'||id==='s22'||id==='s31') for(const r of D[id]){ const o=S[id][r.id]; if(!o.c) p.push({el:'it_'+r.id, t:'선택'}); else if(isMove(o.c) && !o.move_to) p.push({el:'it_'+r.id, t:'이동 분야'}); }
-  if(id==='s32'){ if(!S.s32.c) p.push({el:'f_s32', t:'선택'}); else if(S.s32.c===D.s32.opts[3] && !S.s32.etc.trim()) p.push({el:'f_s32etc', t:'기타 내용'}); }
+  if(id==='s32') D.s32.doms.forEach((d,i)=>{ const r=S.s32.rows['d'+i]; if(!r.c) p.push({el:'it32_'+i, t:'선택'}); else if(r.c===D.s32.merge_opt && !r.merge_to) p.push({el:'it32_'+i, t:'통합 분야'}); });
   if(id==='s33') S.s33.forEach((r,i)=>{ if(!r.name.trim() && (r.desc.trim()||r.dom)) p.push({el:'f_s33_'+i, t:'지표명'}); });
   return p;
 }
 function stepMsg(id, p){
   if(p.some(x=>x.t==='CR')) return `일관성 비율이 기준을 초과했습니다(일관성 비율 ${p.find(x=>x.t==='CR').cr.toFixed(3)}, 기준 0.10 이하). 아래 안내를 확인하고 비교 문항의 응답을 다시 검토해 주십시오.`;
   if(id==='intro') return '성명과 소속을 모두 입력해 주십시오.';
-  if(id==='s32') return p[0].t==='기타 내용' ? '「④ 기타」를 선택하신 경우 기타 의견을 입력해 주십시오.' : '3-2 문항의 보기 중 하나를 선택해 주십시오.';
+  if(id==='s32') return '3-2의 모든 분야에 보기 하나를 선택하고, 「다른 분야와 통합」을 선택하신 분야는 통합할 분야를 선택해 주십시오.';
   if(id==='s33') return '지표명이 비어 있는 제안이 있습니다. 해당 지표명을 입력해 주십시오. 제안을 취소하시려면 해당 항목의 설명을 지우고 분야를 「(선택하지 않음)」으로 변경해 주십시오.';
   const nm=p.filter(x=>x.t==='이동 분야').length, ns=p.length-nm;
   if(nm && !ns) return `이동할 분야를 선택하지 않은 지표가 ${nm}개 있습니다. 붉은 테두리로 표시된 지표의 「이동할 분야」를 선택해 주십시오.`;
@@ -512,7 +533,7 @@ function reasonParts(id, p){
   const nu=p.filter(x=>x.t==='선택'||x.t==='비교').length, nm=p.filter(x=>x.t==='이동 분야').length;
   if(nu) r.push('미응답 '+nu+'개');
   if(nm) r.push('이동 분야 미선택 '+nm+'개');
-  if(p.some(x=>x.t==='기타 내용')) r.push('「④ 기타」 내용 미입력');
+  const ng=p.filter(x=>x.t==='통합 분야').length; if(ng) r.push('통합 분야 미선택 '+ng+'개');
   const nn=p.filter(x=>x.t==='지표명').length; if(nn) r.push('지표명 미입력 '+nn+'개');
   return r;
 }
@@ -531,7 +552,7 @@ function toastMsg(k, p){
     const a=[], nu=p.filter(x=>x.t==='선택'||x.t==='비교').length, nm=p.filter(x=>x.t==='이동 분야').length, nn=p.filter(x=>x.t==='지표명').length;
     if(nu) a.push('응답하지 않은 문항이 '+nu+'개 있습니다');
     if(nm) a.push('이동할 분야를 선택하지 않은 지표가 '+nm+'개 있습니다');
-    if(p.some(x=>x.t==='기타 내용')) a.push('「④ 기타」의 내용을 입력하지 않았습니다');
+    const ng=p.filter(x=>x.t==='통합 분야').length; if(ng) a.push('통합할 분야를 선택하지 않은 분야가 '+ng+'개 있습니다');
     if(nn) a.push('지표명이 비어 있는 제안이 '+nn+'개 있습니다');
     t=a.join(', ');
   }
@@ -604,16 +625,20 @@ function bind(){
     if(e.target.dataset.f==='move_to' && e.target.value){ const it=document.getElementById('it_'+e.target.dataset.id); if(it) it.classList.remove('miss'); }
     saveDraft();
   }));
-  document.querySelectorAll('input[name=c_s32]').forEach(inp=>inp.addEventListener('change',e=>{
-    S.s32.c=e.target.value; const x=$('#i_s32etc'); x.disabled = S.s32.c!==D.s32.opts[3]; $('#f_s32').classList.remove('miss'); saveDraft();
+  document.querySelectorAll('input[data-i32]').forEach(inp=>inp.addEventListener('change',e=>{   // 「다른 분야와 통합」일 때만 칸을 열고, 바꾸면 닫고 비운다
+    const i=e.target.dataset.i32, r=S.s32.rows['d'+i], mg=e.target.value===D.s32.merge_opt, box=document.getElementById('mg32_'+i), sel=document.getElementById('g32_'+i);
+    r.c=e.target.value; if(!mg){ r.merge_to=''; if(sel) sel.value=''; } if(box) box.hidden=!mg; if(sel) sel.disabled=!mg;
+    const it=document.getElementById('it32_'+i); if(it) it.classList.remove('miss'); saveDraft();
   }));
-  on('i_s32etc','input',e=>{ S.s32.etc=e.target.value; saveDraft(); });
+  document.querySelectorAll('select[data-g32]').forEach(sel=>sel.addEventListener('change',e=>{
+    const i=e.target.dataset.g32; S.s32.rows['d'+i].merge_to=e.target.value; if(e.target.value){ const it=document.getElementById('it32_'+i); if(it) it.classList.remove('miss'); } saveDraft();
+  }));
+  on('i_s32new','input',e=>{ S.s32.new_dom=e.target.value; saveDraft(); });
   on('i_s32op','input',e=>{ S.s32.op=e.target.value; saveDraft(); });
   document.querySelectorAll('[data-r][data-f]').forEach(inp=>inp.addEventListener(inp.tagName==='SELECT'?'change':'input',e=>{
     S.s33[+e.target.dataset.r][e.target.dataset.f]=e.target.value; saveDraft();
   }));
   on('i_s34','input',e=>{ S.s34=e.target.value; saveDraft(); });
-  on('save','click',doSave);
   on('review','click',()=>{ const n=nextIncomplete(-1); if(n===-1) return; review=true; goStep(n); });
   on('online','click',doOnlineSubmit);
 }
@@ -634,7 +659,7 @@ function cleanForm(){
   return {
     scale_note:'pairs.value 양수 = 왼쪽(left)이 그만큼 더 중요, 음수 = 오른쪽(right)이 그만큼 더 중요, 1 = 같음',
     answers:{ahp:JSON.parse(JSON.stringify(S.ahp)), s21:pick('s21'), s22:pick('s22'), s31:pick('s31'),
-      s32:{c:S.s32.c, etc:S.s32.c===D.s32.opts[3]?S.s32.etc.trim():'', op:S.s32.op.trim()}, s33:s33, s34:S.s34.trim()},
+      s32:{doms:D.s32.doms.map((d,i)=>{ const r=S.s32.rows['d'+i]; return {dom:d.dom, cur:d.cur, c:r.c, merge_to:(r.c===D.s32.merge_opt && r.merge_to)?r.merge_to:null}; }), new_dom:S.s32.new_dom.trim(), op:S.s32.op.trim()}, s33:s33, s34:S.s34.trim()},
     results:results
   };
 }
@@ -649,23 +674,8 @@ function buildResponse(){
   const now=new Date();
   const o={form_id:D.form_id, schema:D.schema, model_hash:MODEL_HASH, build_hash:BUILD_HASH, kind:'response', respondent:{name:S.name.trim(), org:S.org.trim()}, form:cleanForm(), submitted_at:now.toISOString()};
   o.checksum=seal(o);
+  if(MODE==='offline') o.channel='offline';
   return {o, now};
-}
-function stamp(d){ const p=x=>String(x).padStart(2,'0'); return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes()); }
-function nameSafe(s){ return (s||'').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,' ').trim().slice(0,20); }
-function download(text, name){
-  const blob=new Blob([text],{type:'application/json;charset=utf-8'});
-  if(window.navigator && window.navigator.msSaveOrOpenBlob){ window.navigator.msSaveOrOpenBlob(blob, name); return; }
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.append(a); a.click();
-  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500);
-}
-function doSave(){
-  if(!guardAll('저장')) return;
-  const {o, now}=buildResponse();
-  const fn='수준평가 서면자문 응답_'+stamp(now)+'_'+(nameSafe(S.name)||'성명')+'.json';
-  download(JSON.stringify(o, null, 1), fn);
-  const ls=$('#lastSaved'); if(ls) ls.textContent='응답 파일 저장 시각: '+now.toLocaleString('ko-KR');
-  showMsg('응답 파일 「'+fn+'」을 저장했습니다. 저장 위치는 브라우저의 다운로드 목록에서 확인하실 수 있습니다. 온라인 제출이 되지 않으면 이 파일을 압축하지 말고 이메일로 회신해 주십시오(회신 주소: '+(REPLY_EMAIL||'(회신 주소)')+').', false);
 }
 // ---------- 온라인 제출(앱스 스크립트 웹앱으로 전송, 파일 저장과 같은 JSON) ----------
 function onlineButtonBusy(on){ const b=$('#online'); if(!b) return; b.disabled=!!on; b.textContent=on?'제출 중…':'온라인 제출'; }
@@ -697,7 +707,7 @@ async function doOnlineSubmit(){
     showMsg('설문 응답이 접수되었습니다.'+(rc?' 접수번호는 「'+rc+'」입니다.':'')+' 다시 제출하시면 마지막으로 제출하신 응답만 반영합니다.', false);
   }catch(err){
     onlineButtonBusy(false);
-    const sb=$('#save'), sv=$('#subsave'); if(sb) sb.classList.add('hl'); if(sv) sv.classList.add('hl');
+    const sv=$('#subsave'); if(sv) sv.classList.add('hl');
     showMsg(FAIL_GUIDE+' 오류 안내: '+((err&&err.onlineKind)||'제출 오류')+((err&&err.message)?' · '+err.message:''), true);
     if(sv) sv.scrollIntoView({block:'center'});
   }
