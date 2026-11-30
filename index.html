@@ -19,7 +19,18 @@ header.top h1{margin:0 auto;max-width:880px;font-size:19px;line-height:1.4}
 #prog .bar i{display:block;height:100%;background:var(--acc);width:0}
 #prog .chips{display:flex;flex-wrap:wrap;gap:4px}
 #prog button.chip{font:inherit;font-size:12px;padding:2px 7px;border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--sub);cursor:pointer}
-#prog button.chip.done{border-color:#9bb9de;color:var(--acc)}
+#prog button.chip.ok{background:#e3f5e9;border-color:#3d9a5f;color:#174d2b;font-weight:bold}
+#prog button.chip.inc{border:2px solid #d9822b;color:#8a4a0b;background:#fff8ef;font-weight:bold}
+#prog .legend{font-size:12px;color:var(--sub);margin-top:5px}
+#prog .legend b.ok{color:#174d2b}#prog .legend b.inc{color:#8a4a0b}
+#toast{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:20;width:max-content;max-width:min(92vw,560px);background:#fff4d6;border:2px solid #c07a00;color:#5c3a00;border-radius:8px;padding:8px 12px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none;pointer-events:none}
+#toast.on{display:block}
+.incbox{border:2px solid #d9822b;background:#fff8ef}
+.incbox .inclist{margin:6px 0 10px;padding:0;list-style:none}
+.incbox .inclist li{padding:5px 0;border-bottom:1px solid #f0d9bf;overflow-wrap:anywhere}
+.incbox .inclist li b{color:#8a4a0b}
+.okbox{border:2px solid #3d9a5f;background:#e3f5e9;color:#174d2b;font-weight:bold}
+#blockReason{text-align:center}
 #prog button.chip.cur{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:bold}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:14px 0}
 h2{font-size:20px;margin:18px 0 6px}
@@ -131,7 +142,8 @@ button.lnk{font:inherit;font-size:14px;background:none;border:none;color:var(--s
 <body>
 <header class="top"><h1>스마트도시 수준평가 지표 전문가 서면자문</h1></header>
 <div id="modelBanner">설문 문항 정보를 확인할 수 없어 제출하거나 응답 파일을 저장할 수 없습니다. 연구진에게 문의해 주십시오.</div>
-<div id="prog"><div class="in"><div class="parts" aria-label="현재 위치"></div><div class="bar"><i></i></div><div class="chips"></div></div></div>
+<div id="prog"><div class="in"><div class="parts" aria-label="현재 위치"></div><div class="bar"><i></i></div><div class="chips"></div><div class="legend" aria-label="단계 표시 범례"><b class="ok">✓ 완료</b> · <b class="inc">! 미완료</b> · 표시 없음: 아직 열지 않은 화면</div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div class="wrap">
 <main id="main"></main>
 <div id="msg" role="alert"></div>
@@ -224,7 +236,7 @@ function r4(x){ const y=Number(x.toFixed(4)); return y===0?0:y; }
 
 // ---------- 상태 ----------
 function blankState(){
-  const s={name:'', org:'', ahp:{}, s21:{}, s22:{}, s31:{}, s32:{c:'', etc:'', op:''}, s33:[], s34:''};
+  const s={name:'', org:'', ahp:{}, s21:{}, s22:{}, s31:{}, s32:{c:'', etc:'', op:''}, s33:[], s34:'', seen:{}};
   for(const g of D.ahp) s.ahp[g.key]={};
   for(const r of D.s21) s.s21[r.id]={c:'', move_to:'', op:''};
   for(const r of D.s22) s.s22[r.id]={c:'', move_to:'', op:''};
@@ -236,7 +248,7 @@ let S = blankState();
 const STEPS = [{id:'intro', label:'안내'}].concat(D.ahp.map(g=>({id:g.key, label:g.step})), [
   {id:'s21', label:'2-1'}, {id:'s22', label:'2-2'}, {id:'s31', label:'3-1'}, {id:'s32', label:'3-2'}, {id:'s33', label:'3-3·3-4'}, {id:'end', label:'확인·제출'}]);
 let cur = 0;
-function saveDraft(){ try{ localStorage.setItem(KEY, JSON.stringify({form_id:D.form_id, schema:D.schema, model_hash:MODEL_HASH, saved_at:new Date().toISOString(), step:cur, state:S})); }catch(e){} }
+function saveDraft(){ try{ if($('#prog .chips') && STEPS[cur]) drawProg(); }catch(e){} try{ localStorage.setItem(KEY, JSON.stringify({form_id:D.form_id, schema:D.schema, model_hash:MODEL_HASH, saved_at:new Date().toISOString(), step:cur, state:S})); }catch(e){} }
 function mergeState(src){
   const b=blankState(); if(!src || typeof src!=='object') return b;
   if(typeof src.name==='string') b.name=src.name; if(typeof src.org==='string') b.org=src.org;
@@ -248,6 +260,7 @@ function mergeState(src){
   const o32=src.s32||{}; if(D.s32.opts.includes(o32.c)) b.s32.c=o32.c; if(typeof o32.etc==='string') b.s32.etc=o32.etc; if(typeof o32.op==='string') b.s32.op=o32.op;
   (Array.isArray(src.s33)?src.s33:[]).slice(0,D.s33_rows).forEach((r,i)=>{ for(const k of ['name','desc']) if(r && typeof r[k]==='string') b.s33[i][k]=r[k]; if(r && D.doms8.includes(r.dom)) b.s33[i].dom=r.dom; });
   if(typeof src.s34==='string') b.s34=src.s34;
+  if(src.seen && typeof src.seen==='object') for(const st of STEPS) if(src.seen[st.id]===true) b.seen[st.id]=true;
   return b;
 }
 function isMove(c){ return D.move_opts.includes(c); }
@@ -319,12 +332,13 @@ ${vTerms()}
 <p class="l1">□ 응답 방법</p>
 <p class="l2">ㅇ 선택형 문항에는 모두 응답해 주십시오. 의견 작성과 새 지표 제안은 선택 사항입니다. 다만, 3-2에서 「④ 기타」를 선택하시면 내용을 입력해 주십시오.</p>
 <p class="l2">ㅇ 앞서 작성한 응답을 수정하시려면 화면 상단에서 해당 단계를 선택하거나 「이전」을 눌러 주십시오.</p>
+<p class="l2">ㅇ 응답하지 않은 문항이 있어도 「다음」이나 화면 상단의 단계를 눌러 다른 화면으로 이동하실 수 있습니다. 단계 표시의 ✓는 완료한 화면, !는 완료하지 않은 화면입니다. 모든 화면을 완료해야 제출하실 수 있으며, 마지막 화면에서 완료하지 않은 화면을 차례로 확인하실 수 있습니다.</p>
 <p class="l2">ㅇ 작성 중인 응답은 현재 브라우저에 자동으로 임시 저장됩니다. 같은 브라우저에서 설문을 다시 열면 이어서 작성하실 수 있습니다.</p>
 <p class="l2">ㅇ 작성을 마치신 후 마지막 화면에서 「온라인 제출」을 눌러 주십시오. 파일을 따로 저장하지 않으셔도 바로 제출됩니다. 온라인 제출이 되지 않으면 「응답 파일 저장」을 눌러 저장한 파일을 이메일로 회신해 주십시오.</p>
 <p class="l1">□ 두 항목의 중요도를 비교하는 방법(1부)</p>
 <table class="scale"><tr><th>1</th><th>3</th><th>5</th><th>7</th><th>9</th></tr><tr><td>같음</td><td>약간 중요</td><td>중요</td><td>매우 중요</td><td>극히 중요</td></tr></table>
 <p class="l3">- 2·4·6·8은 인접한 두 값의 중간입니다.</p>
-<p class="l2">ㅇ 지표나 분야를 3개 이상 비교하면 응답 간 일관성을 나타내는 일관성 비율(CR)이 표시됩니다. 이 값이 0.1을 초과하면 다음 단계로 이동하거나 제출하거나 응답 파일을 저장할 수 없습니다. 이때 화면에서 다시 검토할 문항과 응답 변경 예시를 확인하실 수 있습니다.</p>
+<p class="l2">ㅇ 지표나 분야를 3개 이상 비교하면 응답 간 일관성을 나타내는 일관성 비율(CR)이 표시됩니다. 이 값이 0.1을 초과하면 제출하거나 응답 파일을 저장할 수 없습니다. 이때 화면에서 다시 검토할 문항과 응답 변경 예시를 확인하실 수 있습니다.</p>
 </div>
 <div class="card">
 <h3>응답자 정보</h3>
@@ -375,7 +389,7 @@ function renderRes(g){
   if(st.bad){
     const wp=st.wp;
     const el=document.getElementById('p_'+g.key+'_'+wp.key); if(el) el.classList.add('bad');
-    h+=`<p class="ng">일관성 비율이 기준을 초과했습니다. 다음 단계로 이동하기 전에 이 화면의 비교 응답을 다시 검토해 주십시오.</p>
+    h+=`<p class="ng">일관성 비율이 기준을 초과했습니다. 제출하기 전에 이 화면의 비교 응답을 다시 검토해 주십시오.</p>
 <p>다른 응답과 차이가 가장 큰 문항은 「${esc(g.items[wp.i].name)}」${wa(g.items[wp.i].name)} 「${esc(g.items[wp.j].name)}」의 비교입니다. 붉은 테두리로 표시된 이 문항에서 ${esc(eul(fmtScale(g,wp.i,wp.j,wp.cur)))} 선택하셨습니다. 예를 들어 ${esc(eul(fmtScale(g,wp.i,wp.j,wp.sug.v)))} 선택하면 일관성 비율(CR)은 ${ig(wp.sug.cr.toFixed(3))} ${wp.sug.cr>CR_LIMIT?'됩니다. 이 경우에도 기준을 초과하므로 다른 비교 문항의 응답도 검토해 주십시오.':'되어 기준을 충족합니다. 본인의 판단에 따라 다른 비교 문항의 응답을 수정하셔도 됩니다.'}</p>
 <p><button type="button" class="btn" id="goWorst">검토할 비교 문항으로 이동</button></p>`;
     box.className='res bad';
@@ -425,6 +439,12 @@ function countBy(sk, rows, opts){ const c={}; opts.forEach(o=>c[o]=0); rows.forE
 function vEnd(){
   let h=`<h2>확인·제출</h2><div class="card"><p>응답 내용을 확인하신 후 아래의 「온라인 제출」을 눌러 주십시오. 파일을 따로 저장하지 않으셔도 바로 제출됩니다.</p>
 <table class="sumt"><tr><th>성명</th><td>${esc(S.name)}</td></tr><tr><th>소속</th><td>${esc(S.org)}</td></tr></table></div>`;
+  const inc=incompleteSteps();
+  h+= inc.length
+    ? `<div class="card incbox" id="incbox"><p><b>완료하지 않은 화면이 ${inc.length}개 있습니다.</b> 모든 화면을 완료해야 제출하거나 응답 파일을 저장할 수 있습니다.</p>
+<ul class="inclist">${inc.map(x=>`<li data-k="${x.k}"><b>${esc(stepName(x.id))}</b> — ${esc(reasonParts(x.id,x.p).join(', '))}</li>`).join('')}</ul>
+<div style="text-align:center"><button type="button" class="btn pri" id="review">미완료 항목 차례로 보기</button></div></div>`
+    : `<div class="card okbox" id="incbox">모든 화면의 응답을 완료했습니다. 아래의 「온라인 제출」을 눌러 주십시오.</div>`;
   h+=`<h3>1부. 지표·분야 가중치</h3>`;
   for(const g of D.ahp){
     const st=ahpStatus(g);
@@ -441,9 +461,10 @@ function vEnd(){
 <tr><th>3-2</th><td>${esc(S.s32.c)}${S.s32.c===D.s32.opts[3]?' ('+esc(S.s32.etc)+')':''}</td></tr>
 <tr><th>3-3</th><td>제안 ${n33}개</td></tr>
 <tr><th>3-4</th><td>${S.s34.trim()?'의견 있음':'의견 없음'}</td></tr></table></div>
-<div class="submitbox"><button type="button" class="btn online big" id="online">온라인 제출</button></div>
+<div class="submitbox"><button type="button" class="btn online big" id="online"${inc.length?' disabled':''}>온라인 제출</button></div>
+${inc.length?`<p class="ng" id="blockReason">완료하지 않은 화면이 있어 제출하거나 응답 파일을 저장할 수 없습니다. 위의 「미완료 항목 차례로 보기」를 눌러 남은 화면을 완료해 주십시오.</p>`:''}
 <p class="muted" id="lastSaved" style="text-align:center"></p>
-<div class="subsave" id="subsave"><p id="fallbackGuide">${esc(FALLBACK_GUIDE)}</p><button type="button" class="btn sub" id="save">응답 파일 저장</button></div>`;
+<div class="subsave" id="subsave"><p id="fallbackGuide">${esc(FALLBACK_GUIDE)}</p><button type="button" class="btn sub" id="save"${inc.length?' disabled':''}>응답 파일 저장</button></div>`;
   return h;
 }
 
@@ -472,11 +493,52 @@ function stepMsg(id, p){
   if(nm) return `아직 응답하지 않은 문항이 ${ns}개, 이동할 분야를 선택하지 않은 지표가 ${nm}개 있습니다. 붉은 테두리로 표시된 문항에 응답해 주십시오.`;
   return `아직 응답하지 않은 문항이 ${p.length}개 있습니다. 붉은 테두리로 표시된 문항에 응답해 주십시오.`;
 }
-function markMiss(p){
+function markMiss(p, noScroll){
   document.querySelectorAll('.miss').forEach(e=>e.classList.remove('miss'));
   p.filter(x=>x.t!=='CR').forEach(x=>{ const e=document.getElementById(x.el); if(e) e.classList.add('miss'); });
-  const f=p[0] && document.getElementById(p[0].el); if(f) f.scrollIntoView({block:'center'});
+  const f=p[0] && document.getElementById(p[0].el); if(f && !noScroll) f.scrollIntoView({block:'center'});
 }
+// ---------- 완료 표시·미완료 목록 ----------
+let review=false;   // 「미완료 항목 차례로 보기」 중인지
+function stepName(id){
+  if(id==='intro') return '안내(응답자 정보)';
+  const g=D.ahp.find(x=>x.key===id); if(g) return g.step+' '+g.title;
+  return {s21:'2-1 필수 분야의 선택지표', s22:'2-2 선택 분야 지표', s31:'3-1 도입 검토 지표의 필요성', s32:'3-2 분야 구성 의견', s33:'3-3·3-4 새 지표 제안·종합 의견'}[id]||id;
+}
+function reasonParts(id, p){
+  const r=[], cr=p.find(x=>x.t==='CR');
+  if(cr) r.push('CR 초과('+cr.cr.toFixed(3)+')');
+  if(id==='intro'){ r.push('성명·소속 미입력'); return r; }
+  const nu=p.filter(x=>x.t==='선택'||x.t==='비교').length, nm=p.filter(x=>x.t==='이동 분야').length;
+  if(nu) r.push('미응답 '+nu+'개');
+  if(nm) r.push('이동 분야 미선택 '+nm+'개');
+  if(p.some(x=>x.t==='기타 내용')) r.push('「④ 기타」 내용 미입력');
+  const nn=p.filter(x=>x.t==='지표명').length; if(nn) r.push('지표명 미입력 '+nn+'개');
+  return r;
+}
+function stepState(k){
+  const id=STEPS[k].id; if(id==='intro'||id==='end'||!S.seen[id]) return '';
+  return problems(id).length ? 'inc' : 'ok';
+}
+function incompleteSteps(){ const a=[]; for(let k=0;k<STEPS.length-1;k++){ const p=problems(STEPS[k].id); if(p.length) a.push({k, id:STEPS[k].id, p}); } return a; }
+function nextIncomplete(k){ for(let j=k+1;j<STEPS.length-1;j++) if(problems(STEPS[j].id).length) return j; return -1; }
+function toastMsg(k, p){
+  const id=STEPS[k].id, lab=STEPS[k].label;
+  if(p.some(x=>x.t==='CR')) return lab+' 화면의 일관성 비율이 0.1을 넘습니다. 제출하기 전에 비교 응답을 다시 검토해 주십시오.';
+  let t;
+  if(id==='intro') t='성명과 소속을 입력하지 않았습니다';
+  else {
+    const a=[], nu=p.filter(x=>x.t==='선택'||x.t==='비교').length, nm=p.filter(x=>x.t==='이동 분야').length, nn=p.filter(x=>x.t==='지표명').length;
+    if(nu) a.push('응답하지 않은 문항이 '+nu+'개 있습니다');
+    if(nm) a.push('이동할 분야를 선택하지 않은 지표가 '+nm+'개 있습니다');
+    if(p.some(x=>x.t==='기타 내용')) a.push('「④ 기타」의 내용을 입력하지 않았습니다');
+    if(nn) a.push('지표명이 비어 있는 제안이 '+nn+'개 있습니다');
+    t=a.join(', ');
+  }
+  return lab+' 화면에 '+t+'. 제출하기 전에 응답해 주십시오.';
+}
+let toastTimer=null;
+function showToast(t){ const e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove('on'), 5000); }
 
 // ---------- 그리기 ----------
 function render(){
@@ -491,12 +553,15 @@ function render(){
   else if(s.id==='s32') h=vS32();
   else if(s.id==='s33') h=vS33();
   else h=vEnd();
+  const wasSeen=!!S.seen[s.id]; S.seen[s.id]=true;
   $('#main').innerHTML=h;
   if(g) renderRes(g);
   $('#prev').disabled = cur===0;
   $('#next').style.display = s.id==='end' ? 'none' : '';
-  $('#next').textContent = cur===STEPS.length-2 ? '다음(응답 내용 확인)' : '다음';
+  $('#next').textContent = (review && s.id!=='end') ? '다음 미완료 항목' : (cur===STEPS.length-2 ? '다음(응답 내용 확인)' : '다음');
   drawProg(); bind(); saveDraft();
+  if(s.id!=='end' && (wasSeen || review)){ const p=problems(s.id); if(p.length) markMiss(p, true); }
+  if(review && s.id!=='end') showMsg('완료하지 않은 화면을 차례로 보고 있습니다. 이 화면을 완료한 뒤 「다음 미완료 항목」을 눌러 주십시오. 남은 화면이 없으면 확인·제출 화면으로 돌아갑니다.', false);
 }
 const PARTS=[['안내',['intro']],['1부 가중치',['g1','g2','g3','g4','g5','g6']],['2부 선택지표',['s21','s22']],['3부 향후 개선',['s31','s32','s33']],['확인·제출',['end']]];
 function partOf(id){ return PARTS.findIndex(p=>p[1].includes(id)); }
@@ -507,14 +572,13 @@ function drawParts(){
 function drawProg(){
   drawParts();
   $('#prog .bar i').style.width=(cur/(STEPS.length-1)*100).toFixed(1)+'%';
-  $('#prog .chips').innerHTML=STEPS.map((s,i)=>`<button type="button" class="chip${i===cur?' cur':''}${i<cur?' done':''}" data-i="${i}"${i===cur?' aria-current="step"':''}>${esc(s.label)}</button>`).join('');
+  $('#prog .chips').innerHTML=STEPS.map((s,i)=>{ const st=stepState(i), sym=st==='ok'?'✓ ':(st==='inc'?'! ':''), al=st==='ok'?' (완료)':(st==='inc'?' (미완료)':'');
+    return `<button type="button" class="chip${st?' '+st:''}${i===cur?' cur':''}" data-i="${i}" data-st="${st}" aria-label="${esc(s.label)}${al}"${i===cur?' aria-current="step"':''}>${sym}${esc(s.label)}</button>`; }).join('');
   document.querySelectorAll('#prog .chip').forEach(b=>b.onclick=()=>goStep(+b.dataset.i));
 }
 function goStep(t){
-  if(t===cur) return;
-  if(t>cur){
-    for(let k=cur;k<t;k++){ const p=problems(STEPS[k].id); if(p.length){ if(k!==cur){ cur=k; render(); } showMsg(stepMsg(STEPS[k].id,p), true); markMiss(p); return; } }
-  }
+  if(t===cur || t<0 || t>=STEPS.length) return;
+  if(STEPS[t].id==='end') review=false;
   cur=t; clearMsg(); render(); window.scrollTo(0,0);
 }
 function bind(){
@@ -550,6 +614,7 @@ function bind(){
   }));
   on('i_s34','input',e=>{ S.s34=e.target.value; saveDraft(); });
   on('save','click',doSave);
+  on('review','click',()=>{ const n=nextIncomplete(-1); if(n===-1) return; review=true; goStep(n); });
   on('online','click',doOnlineSubmit);
 }
 
@@ -639,14 +704,19 @@ async function doOnlineSubmit(){
 }
 
 // ---------- 시작 ----------
-window.__survey = {ahpCalc, worstPair, pairsOf, seal, canon, sha256hex, allProblems, get S(){return S;}, get cur(){return cur;}};
+window.__survey = {ahpCalc, worstPair, pairsOf, seal, canon, sha256hex, allProblems, incompleteSteps, get review(){return review;}, get S(){return S;}, get cur(){return cur;}};
 document.addEventListener('DOMContentLoaded', ()=>{
   if(sha256hex(canon(D))!==MODEL_HASH){ modelOk=false; $('#modelBanner').classList.add('on'); }
   const restored=loadDraft();
   render();
   if(restored) showMsg('이 브라우저에 임시 저장된 응답을 불러왔습니다. 이어서 작성해 주십시오.', false);
   $('#prev').onclick=()=>{ if(cur>0) goStep(cur-1); };
-  $('#next').onclick=()=>{ const p=problems(STEPS[cur].id); if(p.length){ showMsg(stepMsg(STEPS[cur].id,p), true); markMiss(p); return; } goStep(cur+1); };
+  $('#next').onclick=()=>{
+    const k=cur, p=problems(STEPS[k].id);
+    if(review){ const n=nextIncomplete(k); goStep(n===-1 ? STEPS.length-1 : n); }
+    else goStep(k+1);
+    if(p.length) showToast(toastMsg(k,p));
+  };
   $('#reset').onclick=()=>{ if(!confirm('현재 입력한 응답을 모두 삭제하고 처음부터 다시 작성하시겠습니까? 삭제한 응답은 복구할 수 없습니다.')) return; try{ localStorage.removeItem(KEY); }catch(e){} S=blankState(); cur=0; clearMsg(); render(); window.scrollTo(0,0); };
 });
 </script>
