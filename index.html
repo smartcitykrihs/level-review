@@ -353,7 +353,7 @@ ${MODE==='online' ? `<p class="l2">ㅇ 작성 중인 응답은 현재 브라우�
 <p class="l2">ㅇ 작성 중인 응답은 현재 브라우저에 자동으로 임시 저장됩니다. 같은 컴퓨터의 같은 브라우저에서 이 파일을 다시 열면 이어서 작성하실 수 있습니다.</p>
 <p class="l2">ㅇ 작성을 마치신 후 마지막 화면에서 「응답 파일 저장」을 누르고, 저장한 파일을 이메일에 첨부해 회신해 주십시오(회신 주소: ${esc(RADDR)}).</p>`}
 <p class="l1">□ 두 항목의 중요도를 비교하는 방법(1부)</p>
-<table class="scale"><tr><th>1</th><th>3</th><th>5</th><th>7</th><th>9</th></tr><tr><td>같음</td><td>약간 중요</td><td>중요</td><td>매우 중요</td><td>극히 중요</td></tr></table>
+<table class="scale"><tr><th>1</th><th>3</th><th>5</th><th>7</th><th>9</th></tr><tr><td>같음</td><td>약간 중요</td><td>중요</td><td>매우 중요</td><td>절대 중요</td></tr></table>
 <p class="l3">- 2·4·6·8은 인접한 두 값의 중간입니다.</p>
 <p class="l2">ㅇ 지표나 분야를 3개 이상 비교하면 응답 간 일관성을 나타내는 일관성 비율(CR)이 표시됩니다. 이 값이 0.1을 초과하면 ${ACT_CANNOT}. 이때 화면에서 다시 검토할 문항과 응답 변경 예시를 확인하실 수 있습니다.</p>
 </div>
@@ -372,7 +372,7 @@ function vAhp(g){
     : `<p>${esc(D.guide1)}</p>`;
   let h=`<h2>${esc(g.step)}. ${esc(g.title)}${g.kind==='지표'?' — 같은 분야의 필수지표 간 비교':''}</h2>
 <div class="card">${lead}
-<p class="muted">1은 두 항목의 중요도가 같다는 뜻입니다. 더 중요한 항목을 기준으로 3은 약간 중요, 5는 중요, 7은 매우 중요, 9는 극히 중요하다는 뜻입니다. 2·4·6·8은 인접한 두 값의 중간입니다. 이 화면의 비교 ${ps.length}쌍에 모두 응답해 주십시오.</p>
+<p class="muted">1은 두 항목의 중요도가 같다는 뜻입니다. 더 중요한 항목을 기준으로 3은 약간 중요, 5는 중요, 7은 매우 중요, 9는 절대 중요하다는 뜻입니다. 2·4·6·8은 인접한 두 값의 중간입니다. 이 화면의 비교 ${ps.length}쌍에 모두 응답해 주십시오.</p>
 <p class="l1">□ 비교 대상 ${g.kind}(${n}개)</p><ul class="inds">${g.items.map(it=>`<li>ㅇ ${esc(it.name)}${it.note?`<span class="note">- ${esc(it.note)}</span>`:''}<span class="ds">${esc(it.desc)}</span></li>`).join('')}</ul></div>`;
   ps.forEach(([i,j],k)=>{
     const key=i+'-'+j, v=vals[key];
